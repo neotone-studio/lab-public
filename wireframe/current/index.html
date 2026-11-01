@@ -4,243 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neotone</title>
+  <link rel="stylesheet" href="site.css">
   <style>
-    :root { --ink: #111; --line: #d9d9d9; --muted: #4f4f4f; --green: #2a7a2a; --max: 1180px; }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    a { color: inherit; text-decoration: none; }
-
-    body { background: #fff; color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
-
-    nav { position: sticky; top: 0; z-index: 10; background: #fff; }
-    .nav-inner {
-      max-width: var(--max); margin: 0 auto; padding: 0 48px; height: 64px;
-      display: flex; align-items: center; gap: 34px;
-    }
-    .mark { display: block; }
-    .mark img { height: 22px; width: auto; display: block; }
-    .sections { display: flex; align-items: baseline; gap: 26px; }
-    .sections a {
-      font-size: 14px; letter-spacing: 0.02em; color: var(--muted); white-space: nowrap;
-      padding-bottom: 4px; border-bottom: 1px solid transparent;
-    }
-    .sections a:hover { color: var(--ink); }
-    .sections a.current { color: var(--ink); border-bottom-color: var(--ink); }
-    .sel-nav {
-      margin-left: auto; font-size: 12px; letter-spacing: 0.03em; color: var(--muted);
-      background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
-      opacity: 0; pointer-events: none;
-    }
-    .sel-nav:hover { color: var(--ink); }
-    .sel-nav.visible { opacity: 1; pointer-events: auto; }
-    .sel-count { margin-left: 5px; }
+    .sec + .sec { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); }
     @media (max-width: 980px) {
-      .nav-inner { padding: 0 24px; gap: 24px; height: 56px; }
-      .sections { gap: 20px; }
-      .sel-nav { font-size: 11px; }
+      .sec + .sec { margin-top: 48px; }
     }
-
-    .home { max-width: var(--max); margin: 0 auto; padding: 0 48px;
-            animation: opening-in 760ms ease 140ms both; }
-    @keyframes opening-in {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) { .home { animation: none; } }
-    .home-inner { max-width: 880px; margin: 0 auto; }
-
-    .tile {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-      padding: 56px 0 48px; border-bottom: 1px solid var(--line);
-    }
-    .tile img { width: 100%; aspect-ratio: 6 / 5; object-fit: contain; display: block; }
-    .tile-kind {
-      display: block; margin-bottom: 12px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--muted);
-    }
-    .tile-name { margin: 0 0 14px; font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
-    .tile-line { margin: 0 0 18px; font-size: 17px; line-height: 1.6; }
-    .tile-link { font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
-    .tile:hover .tile-link { color: var(--ink); border-bottom-color: var(--ink); }
-
-    .featured { padding-top: 56px; }
-    .sec-label {
-      display: block; margin-bottom: 22px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--muted);
-    }
-
-    .item { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 28px 0; border-top: 1px solid var(--line); }
-    .item:last-child { border-bottom: 1px solid var(--line); }
-    .item-media { width: 100%; aspect-ratio: 16 / 9; background: #ededed; }
-    .item-kind {
-      display: block; margin-bottom: 8px;
-      font-size: 10px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--muted);
-    }
-    .item-title { margin: 0 0 6px; font-size: 20px; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; }
-    .item-title a:hover { color: var(--muted); }
-    .item-maker { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
-    .item-desc { margin: 0; font-size: 15px; line-height: 1.65; }
-
-    .more { margin: 28px 0 0; font-size: 15px; }
-    .more a { color: var(--muted); border-bottom: 1px solid var(--line); }
-    .more a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-
-    .subscribe { margin-top: 96px; }
-    .subscribe-label {
-      display: block; margin-bottom: 12px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.14em; color: var(--muted);
-    }
-    .subscribe p { margin: 0 0 22px; font-size: 17px; line-height: 1.75; }
-    .subscribe-form { display: flex; align-items: center; max-width: 420px; }
-    .subscribe-form input {
-      flex: 1; min-width: 0; background: none; color: var(--ink);
-      border: none; border-bottom: 1px solid var(--line);
-      padding: 8px 0; font-size: 15px; font-family: inherit;
-    }
-    .subscribe-form input::placeholder { color: var(--muted); }
-    .subscribe-form input:focus { outline: none; border-bottom-color: var(--ink); }
-    .subscribe-form button {
-      background: none; border: none; border-bottom: 1px solid var(--line);
-      color: var(--muted); padding: 8px 0 8px 16px;
-      font-size: 15px; font-family: inherit; cursor: pointer;
-    }
-    .subscribe-form button:hover { color: var(--ink); }
-
-    @media (max-width: 980px) {
-      .home { padding: 0 24px; }
-      .tile { grid-template-columns: 1fr; gap: 20px; padding-top: 32px; }
-      .tile-name { font-size: 28px; }
-      .item { grid-template-columns: 1fr; gap: 14px; }
-    }
-
-    .site-footer { background: #000; color: #fff; margin-top: 96px; }
-    .footer-inner { max-width: var(--max); margin: 0 auto; padding: 56px 48px; }
-    .footer-top {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 32px; flex-wrap: wrap;
-    }
-    .footer-sections { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
-    .footer-sections a {
-      font-size: 13px; color: #fff; text-decoration: none; cursor: pointer;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .footer-sections a:hover { opacity: 0.55; }
-    .footer-search { display: flex; align-items: center; width: 260px; max-width: 100%; }
-    .footer-search input {
-      flex: 1; min-width: 0; background: none; color: #fff;
-      border: none; border-bottom: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 0; font-size: 13px; font-family: inherit;
-    }
-    .footer-search input::placeholder { color: rgba(255,255,255,0.35); }
-    .footer-search input:focus { outline: none; border-bottom-color: rgba(255,255,255,0.7); }
-    .footer-search button {
-      background: none; border: none; border-bottom: 1px solid rgba(255,255,255,0.28);
-      color: rgba(255,255,255,0.55); padding: 6px 0 6px 14px;
-      font-size: 14px; font-family: inherit; cursor: pointer;
-    }
-    .footer-search button:hover { color: #fff; }
-    .footer-band {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 20px 32px; flex-wrap: wrap;
-      margin-top: 44px; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.15);
-    }
-    .footer-utility { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-    .footer-utility a { font-size: 12px; color: rgba(255,255,255,0.55); text-decoration: none; cursor: pointer; font-family: Arial, Helvetica, sans-serif; }
-    .footer-utility a:hover { color: #fff; }
-    .footer-place { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    @media (min-width: 981px) { .footer-place { align-items: flex-end; text-align: right; } }
-    .footer-meta { margin: 0; font-size: 12px; color: rgba(255,255,255,0.38); font-family: Arial, Helvetica, sans-serif; }
-    .footer-social a { color: rgba(255,255,255,0.55); cursor: pointer; }
-    .footer-social a:hover { color: #fff; }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a class="mark" href="index.html"><img src="../../media/svg_wordmarks/neotone.svg" alt="Neotone"></a>
-      <div class="sections">
-        <a href="one.html" data-section="one">One</a>
-        <a href="library.html" data-section="library">Library</a>
+  <nav></nav>
+
+  <main class="frame">
+
+    <section class="sec">
+      <div class="stack">
+        <a class="hero" href="one.html"><span class="hero-name">Neotone One</span></a>
+        <a class="hero" href="#" onclick="pieceLink(event)"><span class="hero-name">Anima</span></a>
       </div>
-    </div>
-  </nav>
+    </section>
 
-  <main class="home">
-    <div class="home-inner">
+    <section class="sec">
+      <h2 class="head">Library</h2>
+      <div id="tiles"></div>
+      <p class="more"><a class="link" href="library.html">More &rarr;</a></p>
+    </section>
 
-      <section class="instruments">
-        <a class="tile" href="one.html">
-          <img src="../../media/finish/neotone-walnut-01.png" alt="Neotone One in walnut">
-          <div class="tile-body">
-            <span class="tile-kind">Instrument</span>
-            <h1 class="tile-name">Neotone One</h1>
-            <p class="tile-line">Handcrafted in Budapest, built to order.</p>
-            <span class="tile-link">See the instrument &rarr;</span>
-          </div>
-        </a>
-      </section>
+    <section class="coda"></section>
 
-      <section class="featured">
-        <span class="sec-label">From the Library</span>
-        <div id="items"></div>
-        <p class="more"><a href="library.html">Everything, in the Library &rarr;</a></p>
-      </section>
-
-      <section class="subscribe">
-        <span class="subscribe-label">Mailing list</span>
-        <p>Updates from the Neotone workshop</p>
-        <form class="subscribe-form" onsubmit="handleSubscribe(event)">
-          <input type="email" placeholder="Email" required />
-          <button type="submit" aria-label="Subscribe">&rarr;</button>
-        </form>
-      </section>
-
-    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-sections">
-          <a href="one.html">One</a>
-          <a href="library.html">Library</a>
-        </div>
-        <form class="footer-search" onsubmit="handleSearch(event)">
-          <input type="search" placeholder="Search" />
-          <button type="submit" aria-label="Search">&rarr;</button>
-        </form>
-      </div>
-      <div class="footer-band">
-        <div class="footer-utility">
-          <a onclick="utilityLink('Manual')">Manual</a>
-          <a onclick="utilityLink('Updates')">Updates</a>
-          <a onclick="utilityLink('Contact')">Contact</a>
-          <a onclick="utilityLink('Legal')">Legal</a>
-        </div>
-        <div class="footer-place">
-          <p class="footer-meta">Neotone &middot; Budapest</p>
-          <p class="footer-meta footer-social">
-            <a onclick="socialLink('Instagram')">Instagram</a> &middot;
-            <a onclick="socialLink('YouTube')">YouTube</a> &middot;
-            <a onclick="socialLink('TikTok')">TikTok</a> &middot;
-            <a onclick="socialLink('Facebook')">Facebook</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"></footer>
 
   <script src="items.js"></script>
+  <script src="site.js"></script>
   <script>
-    const SECTION = '';
-    document.querySelectorAll('.sections a').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));
-    document.getElementById('items').innerHTML = ITEMS.slice(0, 6).map(function (i) { return itemRow(i, null, false); }).join('');
+    document.getElementById('tiles').innerHTML = tileRows(libraryItems('all'), [2, 3, 3]);
   </script>
 </body>
 </html>

@@ -4,421 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout · Neotone</title>
-  <style>
-    :root { --ink: #111; --line: #d9d9d9; --muted: #4f4f4f; --green: #2a7a2a; --max: 1180px; }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    a { color: inherit; text-decoration: none; }
-
-    body { background: #fff; color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
-
-    nav { position: sticky; top: 0; z-index: 10; background: #fff; }
-    .nav-inner {
-      max-width: var(--max); margin: 0 auto; padding: 0 48px; height: 64px;
-      display: flex; align-items: center; gap: 34px;
-    }
-    .mark { display: block; }
-    .mark img { height: 22px; width: auto; display: block; }
-    .sections { display: flex; align-items: baseline; gap: 26px; }
-    .sections a {
-      font-size: 14px; letter-spacing: 0.02em; color: var(--muted); white-space: nowrap;
-      padding-bottom: 4px; border-bottom: 1px solid transparent;
-    }
-    .sections a:hover { color: var(--ink); }
-    .sections a.current { color: var(--ink); border-bottom-color: var(--ink); }
-    .sel-nav {
-      margin-left: auto; font-size: 12px; letter-spacing: 0.03em; color: var(--muted);
-      background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
-      opacity: 0; pointer-events: none;
-    }
-    .sel-nav:hover { color: var(--ink); }
-    .sel-nav.visible { opacity: 1; pointer-events: auto; }
-    .sel-count { margin-left: 5px; }
-    @media (max-width: 980px) {
-      .nav-inner { padding: 0 24px; gap: 24px; height: 56px; }
-      .sections { gap: 20px; }
-      .sel-nav { font-size: 11px; }
-    }
-
-
-    /* Checkout has no Selection masthead item: the selection is the page. */
-
-    /* Every other page opens with a heading whose own top padding carries
-       the air under the bar. Checkout opens straight into components, so the
-       page supplies it: 48px puts the first label at about the same remove
-       from the bar as a heading's first line elsewhere. */
-    .page { max-width: var(--max); margin: 0 auto; padding: 48px 48px 120px; }
-
-    .block { border: 1px solid var(--line); padding: 16px; margin-bottom: 14px; }
-    .block-label {
-      margin: 0 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--muted);
-    }
-    .block-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-    .field {
-      width: 100%; border: 1px solid var(--line); padding: 8px; margin-top: 6px;
-      font-size: 13px; font-family: inherit;
-    }
-
-    .checkout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-
-    .checkout-country-select {
-      width: 100%; border: 1px solid var(--line); padding: 8px; margin-top: 8px;
-      font-size: 13px; font-family: inherit; background: #fff; cursor: pointer;
-    }
-
-    .checkout-item {
-      border: 1px solid var(--line); padding: 12px; margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    }
-    .checkout-item-info { flex: 1; }
-    .checkout-item-name { margin: 0 0 3px; font-size: 13px; font-weight: 400; }
-    .checkout-item-detail { margin: 0 0 6px; font-size: 11px; color: var(--muted); }
-    .checkout-item-line { margin: 0 0 2px; font-size: 11px; color: var(--muted); }
-    .checkout-item-price { margin: 4px 0 0; font-size: 12px; }
-    .checkout-total {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line); font-size: 12px;
-    }
-    .checkout-empty { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-    .back-link { font-size: 12px; color: var(--muted); font-style: italic; }
-    .back-link:hover { text-decoration: underline; color: var(--ink); }
-
-    .sel-remove {
-      background: none; border: none; cursor: pointer; padding: 0;
-      font-size: 11px; color: var(--muted); white-space: nowrap;
-    }
-    .sel-remove:hover { text-decoration: underline; color: var(--ink); }
-
-    .cta-btn {
-      display: block; width: 100%; padding: 12px; background: var(--ink); color: #fff;
-      border: none; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
-      cursor: pointer; margin-top: 14px;
-    }
-    .cta-btn:disabled { background: var(--line); color: var(--muted); cursor: default; }
-
-    @media (max-width: 980px) {
-      .checkout-grid { grid-template-columns: 1fr; }
-    }
-
-
-    /* ---- Footer ----
-       Two quiet bands: sections + search, then utility + place. No column
-       headings, no dividers beyond a single hairline. Wraps rather than
-       needing breakpoints. */
-    .site-footer { background: #000; color: #fff; margin-top: 96px; }
-    .footer-inner { max-width: var(--max); margin: 0 auto; padding: 56px 48px; }
-
-    /* Top band restates the structure and holds search. The sections repeat the
-       bar deliberately: at the bottom of a page a reader is deciding what is
-       next, and a list of where they can go is useful even though the same list
-       is above. They also give search a left side, so it can sit right at its
-       own size rather than spanning the measure. */
-    .footer-top {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 32px; flex-wrap: wrap;
-    }
-    .footer-sections { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
-    .footer-sections a {
-      font-size: 13px; color: #fff; text-decoration: none; cursor: pointer;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .footer-sections a:hover { opacity: 0.55; }
-
-    .footer-search { display: flex; align-items: center; width: 260px; max-width: 100%; }
-    .footer-search input {
-      flex: 1; min-width: 0; background: none; color: #fff;
-      border: none; border-bottom: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 0; font-size: 13px; font-family: inherit;
-    }
-    .footer-search input::placeholder { color: rgba(255,255,255,0.35); }
-    .footer-search input:focus { outline: none; border-bottom-color: rgba(255,255,255,0.7); }
-    .footer-search button {
-      background: none; border: none; border-bottom: 1px solid rgba(255,255,255,0.28);
-      color: rgba(255,255,255,0.55); padding: 6px 0 6px 14px;
-      font-size: 14px; font-family: inherit; cursor: pointer;
-    }
-    .footer-search button:hover { color: #fff; }
-
-    .footer-band {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 20px 32px; flex-wrap: wrap;
-      margin-top: 44px; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.15);
-    }
-
-    .footer-utility { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-    .footer-utility a { font-size: 12px; color: rgba(255,255,255,0.55); text-decoration: none; cursor: pointer; font-family: Arial, Helvetica, sans-serif; }
-    .footer-utility a:hover { color: #fff; }
-
-    .footer-place { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    @media (min-width: 981px) { .footer-place { align-items: flex-end; text-align: right; } }
-    .footer-meta { margin: 0; font-size: 12px; color: rgba(255,255,255,0.38); font-family: Arial, Helvetica, sans-serif; }
-    .footer-social a { color: rgba(255,255,255,0.55); cursor: pointer; }
-    .footer-social a:hover { color: #fff; }
-  </style>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-section="one">
 
-  <nav>
-    <div class="nav-inner">
-      <a class="mark" href="index.html"><img src="../../media/svg_wordmarks/neotone.svg" alt="Neotone"></a>
-      <div class="sections">
-        <a href="one.html" data-section="one">One</a>
-        <a href="library.html" data-section="library">Library</a>
-      </div>
-    </div>
-  </nav>
+  <nav></nav>
 
+  <main class="frame">
+    <h1 class="title">Checkout</h1>
 
-
-  <main class="page">
-    <div class="checkout-grid">
-
-      <div>
-        <div class="block">
-          <p class="block-label">Your Selection</p>
-          <div id="checkout-items" style="margin-top: 10px;"></div>
-          <div class="checkout-total" id="checkout-total" style="display: none;">
-            <span>Total</span><span id="checkout-total-amount"></span>
-          </div>
-          <p id="checkout-empty" class="checkout-empty" style="display: none; margin-top: 10px;">
-            Your selection is empty. <a class="back-link" href="one.html">Back to the instrument &rarr;</a>
-          </p>
+    <div class="measure">
+      <div class="block">
+        <p class="caption">Your selection</p>
+        <div id="checkout-items"></div>
+        <div class="sel-total" id="checkout-total" style="display: none;">
+          <span>Total</span><span id="checkout-total-amount"></span>
         </div>
+        <p id="checkout-empty" class="caption" style="display: none;">
+          Your selection is empty. <a class="link" href="one.html">Back to the instrument &rarr;</a>
+        </p>
       </div>
 
-      <div>
-        <div class="block">
-          <p class="block-label">Destination Country</p>
-          <select class="checkout-country-select" id="checkout-country" onchange="changeCheckoutCountry(this.value)">
-            <option value="HU">Hungary</option>
-            <option value="DE">Germany</option>
-            <option value="FR">France</option>
-            <option value="US">United States</option>
-          </select>
-          <p class="block-desc" style="margin-top: 8px; font-size: 11px;">VAT is calculated based on destination country, regardless of billing country.</p>
-        </div>
-
-        <div class="block">
-          <p class="block-label">Artist Referral Code</p>
-          <input class="field" id="checkout-refcode" placeholder="Optional" oninput="applyReferral()" autocomplete="off" />
-          <p class="block-desc" id="checkout-refmsg" style="margin-top: 8px; font-size: 11px;">Codes come from artist sessions. Not applicable to accessories or B-stock.</p>
-        </div>
-
-        <div class="block">
-          <p class="block-label">Delivery Details</p>
-          <input class="field" placeholder="First and last name" />
-          <input class="field" placeholder="Email address" />
-          <input class="field" placeholder="Street address" />
-          <input class="field" placeholder="City" />
-          <input class="field" placeholder="Postal code" />
-        </div>
-
-        <div class="block">
-          <p class="block-label">Payment</p>
-          <p class="block-desc" style="margin-top: 4px;">You will be redirected to our payment processor to complete your purchase securely.</p>
-          <button class="cta-btn" id="checkout-cta" onclick="handleCheckout()">Complete purchase</button>
-        </div>
+      <div class="note">
+        <p class="caption">Shopify checkout</p>
+        <p class="caption">From here the page is Shopify&rsquo;s: destination country and VAT, discount or referral code, delivery details, payment. Prices carry over with VAT for the country chosen on the instrument page.</p>
+        <button class="cta" id="checkout-cta" onclick="handleCheckout()">Continue to checkout</button>
       </div>
-
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-sections">
-          <a href="one.html">One</a>
-          <a href="library.html">Library</a>
-        </div>
-        <form class="footer-search" onsubmit="handleSearch(event)">
-          <input type="search" placeholder="Search" />
-          <button type="submit" aria-label="Search">&rarr;</button>
-        </form>
-      </div>
-      <div class="footer-band">
-        <div class="footer-utility">
-          <a onclick="utilityLink('Manual')">Manual</a>
-          <a onclick="utilityLink('Updates')">Updates</a>
-          <a onclick="utilityLink('Contact')">Contact</a>
-          <a onclick="utilityLink('Legal')">Legal</a>
-        </div>
-        <div class="footer-place">
-          <p class="footer-meta">Neotone &middot; Budapest</p>
-          <p class="footer-meta footer-social">
-            <a onclick="socialLink('Instagram')">Instagram</a> &middot;
-            <a onclick="socialLink('YouTube')">YouTube</a> &middot;
-            <a onclick="socialLink('TikTok')">TikTok</a> &middot;
-            <a onclick="socialLink('Facebook')">Facebook</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"></footer>
 
-
+  <script src="site.js"></script>
   <script>
-    const SECTION = 'one';
-    document.querySelectorAll('.sections a').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));
-
-    /* ---- Checkout ---- */
-    const VAT_RATES = { HU: 0.27, DE: 0.19, FR: 0.20, US: null };
-    const VAT_NAMES = { HU: "Hungary", DE: "Germany", FR: "France", US: "United States" };
-
-    let checkoutCountry = localStorage.getItem('neotone_country') || 'HU';
-
-    function getSelItems() {
-      try { return JSON.parse(localStorage.getItem('neotone_sel') || '[]'); } catch(e) { return []; }
-    }
-    function saveSelItems(items) {
-      try { localStorage.setItem('neotone_sel', JSON.stringify(items)); } catch(e) {}
-    }
-
-    /* A fresh visitor arrives with a selection already made, so the Selection
-       control in the bar is there to be found rather than hidden behind an
-       action nobody has taken yet. Seeded once and recorded, so emptying the
-       selection deliberately sticks. 3240 is the 3150 base plus 90 for
-       mahogany, the wood the page opens on. */
-    function seedSelection() {
-      try {
-        if (localStorage.getItem('neotone_sel_seeded')) return;
-        localStorage.setItem('neotone_sel_seeded', '1');
-        if (getSelItems().length) return;
-        var rate = VAT_RATES[localStorage.getItem('neotone_country') || 'HU'];
-        function withVat(base) {
-          var total = rate ? Math.round(base * (1 + rate)) : base;
-          return 'EUR ' + total.toLocaleString('en-US');
-        }
-        saveSelItems([
-          { id: 1, name: 'Neotone One', detail: 'Built to Order \u00b7 Mahogany',
-            price: withVat(3240), rawBase: 3240, discountPct: 0, discountEligible: true },
-          { id: 2, name: 'Intech Knot',
-            detail: 'Midi USB host for controlling Neotone One with external instruments',
-            price: withVat(80), rawBase: 80, discountPct: 0, discountEligible: false }
-        ]);
-      } catch (e) {}
-    }
-
-    function calcItemTotal(item, country) {
-      if (!item.rawBase) {
-        const n = parseFloat((item.price || '').replace('EUR ', '').replace(/,/g, ''));
-        return { baseStr: item.price || '–', discountPct: 0, vatText: null, total: isNaN(n) ? 0 : n, totalStr: item.price || '–' };
-      }
-      const disc     = item.discountPct || 0;
-      const subtotal = Math.round(item.rawBase * (1 - disc / 100));
-      const rate     = VAT_RATES[country];
-      if (rate === null) {
-        return {
-          baseStr: 'EUR ' + item.rawBase.toLocaleString('en-US'),
-          discountPct: disc,
-          vatText: 'No VAT (import duties may apply)',
-          total: subtotal,
-          totalStr: 'EUR ' + subtotal.toLocaleString('en-US')
-        };
-      }
-      const vatAmount = Math.round(subtotal * rate);
-      const total     = subtotal + vatAmount;
-      return {
-        baseStr: 'EUR ' + item.rawBase.toLocaleString('en-US'),
-        discountPct: disc,
-        vatText: Math.round(rate * 100) + '% (' + VAT_NAMES[country] + '): EUR ' + vatAmount.toLocaleString('en-US'),
-        total: total,
-        totalStr: 'EUR ' + total.toLocaleString('en-US')
-      };
-    }
-
-    /* Applies as typed, to every eligible item in the selection. */
-    const REF_CODES = ["DANNY10", "LENA", "SOFIA"];
-    function applyReferral() {
-      const code = document.getElementById('checkout-refcode').value.trim().toUpperCase();
-      const pct  = REF_CODES.indexOf(code) !== -1 ? 5 : 0;
-      saveSelItems(getSelItems().map(i => i.discountEligible ? Object.assign({}, i, { discountPct: pct }) : i));
-      document.getElementById('checkout-refmsg').textContent = pct ? '5% applied.'
-        : (code.length >= 4 ? 'Code not recognised.' : 'Codes come from artist sessions. Not applicable to accessories or B-stock.');
-      renderCheckout();
-    }
-
-    function changeCheckoutCountry(val) {
-      checkoutCountry = val;
-      localStorage.setItem('neotone_country', val);
-      renderCheckout();
-    }
-
-    function removeFromSelection(id) {
-      saveSelItems(getSelItems().filter(i => i.id !== id));
-      renderCheckout();
-    }
-
     function renderCheckout() {
-      const items     = getSelItems();
-      const container = document.getElementById('checkout-items');
-      const totalDiv  = document.getElementById('checkout-total');
-      const totalAmt  = document.getElementById('checkout-total-amount');
-      const emptyEl   = document.getElementById('checkout-empty');
-      const cta       = document.getElementById('checkout-cta');
-
-      if (items.length === 0) {
-        container.innerHTML = '';
-        totalDiv.style.display = 'none';
-        emptyEl.style.display = 'block';
-        cta.disabled = true;
-        return;
-      }
-
-      container.innerHTML = items.map(item => {
-        const calc = calcItemTotal(item, checkoutCountry);
-        let lines = '<p class="checkout-item-line">Base: ' + calc.baseStr + '</p>';
-        if (item.discountEligible) {
-          const discAmt = Math.round(item.rawBase * calc.discountPct / 100);
-          lines += '<p class="checkout-item-line">Discount (' + calc.discountPct + '%): ' +
-                   (discAmt > 0 ? '&minus;' : '') + 'EUR ' + discAmt.toLocaleString('en-US') + '</p>';
-        }
-        if (calc.vatText) lines += '<p class="checkout-item-line">VAT: ' + calc.vatText + '</p>';
-        return '<div class="checkout-item">' +
-          '<div class="checkout-item-info">' +
-            '<p class="checkout-item-name">' + item.name + '</p>' +
-            '<p class="checkout-item-detail">' + item.detail + '</p>' +
-            lines +
-            '<p class="checkout-item-price">' + calc.totalStr + '</p>' +
-          '</div>' +
-          '<button class="sel-remove" onclick="removeFromSelection(' + item.id + ')">Remove</button>' +
-        '</div>';
-      }).join('');
-
-      emptyEl.style.display = 'none';
-
-      let grandTotal = 0;
-      items.forEach(item => { grandTotal += calcItemTotal(item, checkoutCountry).total; });
-      totalAmt.textContent = 'EUR ' + grandTotal.toLocaleString('en-US');
-      totalDiv.style.display = 'flex';
-      cta.disabled = false;
+      const items = getSelItems();
+      const any = items.length > 0;
+      document.getElementById('checkout-items').innerHTML = items.map(selItemHtml).join('');
+      document.getElementById('checkout-total-amount').textContent = selSum(items);
+      document.getElementById('checkout-total').style.display = any ? 'flex' : 'none';
+      document.getElementById('checkout-empty').style.display = any ? 'none' : 'block';
+      document.getElementById('checkout-cta').disabled = !any;
     }
+    function onSelectionChange() { renderCheckout(); }
+    function handleCheckout() { alert("Shopify checkout from here."); }
 
-    function handleCheckout() {
-      alert("Hands off to the payment processor.");
-    }
-
-    document.querySelector('.back-link').href = 'one.html';
-    document.getElementById('checkout-country').value = checkoutCountry;
-    seedSelection();
     renderCheckout();
-
-    function handleSearch(e) {
-      e.preventDefault();
-      alert("Site search. Not mocked up yet.");
-    }
-    /* Outbound, so they leave the site rather than routing through it. Wired as
-       alerts here because the accounts are not linked yet. */
-    function socialLink(name) {
-      alert("Neotone on " + name + ".");
-    }
-
-    function utilityLink(name) {
-      alert("Piece not staged yet.");
-    }
-
-
   </script>
 </body>
 </html>
