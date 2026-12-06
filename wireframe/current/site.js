@@ -12,11 +12,11 @@ const WOODS = [
 ];
 
 const ACCESSORIES = [
-  { name: 'Neotone Semi-Rigid Case', desc: 'Safely transport and store your Neotone One', included: true },
+  { name: 'Neotone Semi-Rigid Case', desc: 'Safely transport and store your Neotone', included: true },
   { name: 'Charger',                 desc: '12 V adapter', included: true },
   { name: 'Donut Stand',             desc: 'Low profile protection when playing on a flat surface', price: 25 },
   { name: 'Desktop Stand',           desc: 'For tabletop display and cable organization', price: 12 },
-  { name: 'Intech Knot',             desc: 'Midi USB host for controlling Neotone One with external instruments', price: 80, vis: 'acc-fifth' },
+  { name: 'Intech Knot',             desc: 'Midi USB host for controlling the Neotone with external instruments', price: 80, vis: 'acc-fifth' },
   { name: 'Headphone “L” Adapter', desc: 'Low profile headphone connection', price: 2,  vis: 'acc-extra' },
   { name: 'MIDI DIN Adapter',        desc: 'Connect to classic MIDI hardware', price: 8,  vis: 'acc-extra' },
   { name: 'Wood Care Kit',           desc: 'Maintain the finish of your instrument', price: 9,  vis: 'acc-extra' },
@@ -147,7 +147,7 @@ function saveSelItems(items) {
   try { localStorage.setItem('neotone_sel', JSON.stringify(items)); } catch (e) {}
 }
 function woodItem(w) {
-  return { name: PRODUCT.name, detail: 'Built to Order · ' + w.name, rawBase: w.price, discountEligible: true };
+  return { name: PRODUCT.name, detail: 'Built to order · ' + w.name, rawBase: w.price, discountEligible: true };
 }
 function accessoryItem(a) {
   return { name: a.name, detail: a.desc, rawBase: a.price, discountEligible: false };

@@ -8,7 +8,7 @@ var ITEMS = [
   { id: 'transformation-alchemy-mystery', kind: 'tonefield', title: 'Transformation, Alchemy, Mystery', href: '#', maker: 'David Forrest',
     desc: 'The handpan has a whole spiritual, mysterious thing going on. There’s the exotic language around its different scales, and there’s the real sense that every instrument sounds totally unique.',
     tags: {} },
-  { id: 'the-workshop', kind: 'workshop', title: 'Making the Neotone One', href: '#', maker: 'Neotone',
+  { id: 'the-workshop', kind: 'workshop', title: 'Making the Neotone', href: '#',
     desc: '[Production process]',
     tags: {} },
   { id: 'artist-plays-scale', kind: 'artists', title: '[Artist] plays [scale]', href: '#', maker: '[Artist]',
@@ -20,7 +20,7 @@ var ITEMS = [
   { id: 'what-is-a-handpan-scale', kind: 'tonefield', title: 'What is a handpan scale?', href: '#', maker: '[Author]',
     desc: '[Description]',
     tags: { ability: ['Scales'] } },
-  { id: 'scales-menu', kind: 'guides', title: 'The Scales Menu', href: 'scales-menu.html', maker: 'Neotone',
+  { id: 'scales-menu', kind: 'guides', title: 'The Scales Menu', href: 'scales-menu.html',
     desc: '[Walkthrough description]',
     tags: { ability: ['Scales'] },
     next: ['scales-deeper-dive', 'what-is-a-handpan-scale', 'the-kurd-scale-family'] },
@@ -30,7 +30,7 @@ var ITEMS = [
   { id: 'the-kurd-scale-family', kind: 'tonefield', title: 'The Kurd scale family', href: '#', maker: '[Author]',
     desc: '[Description]',
     tags: { scale: ['Kurd'] } },
-  { id: 'neotone-one-manual', kind: 'guides', title: 'Neotone One Manual', href: 'neotone-one-manual.html', maker: 'Neotone',
+  { id: 'neotone-manual', kind: 'guides', title: 'Neotone Manual', pageTitle: 'Neotone Manual: One and Mutant', href: 'neotone-manual.html',
     desc: 'Every control in detail.',
     tags: { ability: ['neOS'] } },
   { id: 'bach-on-a-handpan', kind: 'tonefield', title: 'Bach on a handpan?', href: '#', maker: 'David Forrest',
@@ -39,13 +39,13 @@ var ITEMS = [
   { id: 'marci-video', kind: 'guides', title: '[Title]', href: '#', maker: 'Marci, a Neotone builder',
     desc: '[Ambient music with pedals]',
     tags: { ability: ['Effects'], person: ['Marci'] } },
-  { id: 'midi-and-control', kind: 'guides', title: 'MIDI and control', href: '#', maker: 'Neotone',
+  { id: 'midi-and-control', kind: 'guides', title: 'MIDI and control', href: '#',
     desc: '[MIDI and pedal input]',
     tags: { ability: ['MIDI'] } },
   { id: 'accidentally-microtonal', kind: 'tonefield', title: 'Accidentally microtonal', href: '#', maker: 'David Forrest',
     desc: 'The harmonics hammered into a handpan’s tonefield are perfect ratios: 2:1 for the octave, 3:2 for the fifth above it. But they aren’t naturally occurring harmonics, so they aren’t perfect.',
     tags: { ability: ['Tuning'] } },
-  { id: 'gesture-and-neomidi', kind: 'guides', title: 'Gesture and NeoMIDI', href: '#', maker: 'Neotone',
+  { id: 'gesture-and-neomidi', kind: 'guides', title: 'Gesture and NeoMIDI', href: '#',
     desc: '[Body sensing and MIDI control surfaces]',
     tags: { ability: ['NeoMIDI'] } },
   { id: 'integrating-integral', kind: 'tonefield', title: 'Integrating Integral', href: '#', maker: 'David Forrest',
@@ -54,7 +54,7 @@ var ITEMS = [
   { id: 'three-journeys', kind: 'tonefield', title: 'Three journeys of discovery', href: '#', maker: 'David Forrest',
     desc: 'Nobody was shown how to make a handpan. Not the second time it was discovered, and not the third.',
     tags: {} },
-  { id: 'scales-deeper-dive', kind: 'guides', title: 'Scales deeper dive', href: '#', maker: 'Neotone',
+  { id: 'scales-deeper-dive', kind: 'guides', title: 'Scales deeper dive', href: '#',
     desc: '[Second scales walkthrough]',
     tags: { ability: ['Scales'] } },
   { id: 'e-sabye-18', kind: 'tonefield', title: 'E Sabye 18', href: '#', maker: '[Curator]',
@@ -63,19 +63,19 @@ var ITEMS = [
   { id: 'from-the-editor', kind: 'tonefield', title: 'From the editor', href: '#', maker: '[Editor]',
     desc: '[What Tonefield is]',
     tags: {} },
-  { id: 'about', kind: 'workshop', title: 'Neotone at a glance', href: 'about.html', maker: 'Neotone',
+  { id: 'about', kind: 'workshop', title: 'Neotone at a glance', href: 'about.html',
     desc: '[Description]',
     tags: {} }
 ];
 
 var PINNED = {
   tonefield: ['from-the-editor', 'bach-on-a-handpan', 'three-journeys'],
-  guides: ['neotone-one-manual']
+  guides: ['neotone-manual']
 };
 
 function itemText(i) {
   var tags = Object.keys(i.tags).map(function (f) { return i.tags[f].join(' '); });
-  return [i.title, i.maker, i.desc, kindLabel(i.kind)].concat(tags).join(' ').toLowerCase();
+  return [i.title, i.maker || '', i.desc, kindLabel(i.kind)].concat(tags).join(' ').toLowerCase();
 }
 
 function libraryItems(kind, tag, q) {
@@ -97,13 +97,21 @@ function tileHtml(label, title, attrs) {
   return '<a class="tile" ' + attrs + '>' +
     '<div class="tile-media"></div>' +
     '<div class="tile-text">' +
-      '<span class="kicker">' + label + '</span>' +
+      (label ? '<span class="label">' + label + '</span>' : '') +
       '<span class="head">' + title + '</span>' +
     '</div></a>';
 }
 
+function tileTitle(i) {
+  return i.title + (i.byline ? ' by ' + i.maker : '') + (i.external ? ' &nearr;' : '');
+}
+
 function itemTile(i) {
-  return tileHtml(kindLabel(i.kind), i.title + (i.byline ? ' by ' + i.maker : '') + (i.external ? ' &nearr;' : ''), linkAttrs(i));
+  return tileHtml(kindLabel(i.kind), tileTitle(i), linkAttrs(i));
+}
+
+function plainTile(i) {
+  return tileHtml('', tileTitle(i), linkAttrs(i));
 }
 
 function productTile() {
@@ -117,16 +125,16 @@ function tilesFor(ids) {
 }
 
 function pieceHead(item, page) {
-  var caption = page
-    ? '<a class="link" href="' + item.href + '">' + item.title + ' ' + page.n + '</a> · ' + item.maker
-    : item.maker;
-  return '<span class="kicker">' + kindLabel(item.kind) + '</span>' +
-    '<h1 class="title">' + (page ? page.title : item.title) + '</h1>' +
-    '<span class="caption">' + caption + '</span>';
+  var label = page
+    ? '<a class="link" href="' + item.href + '">' + item.title + '</a> ' + page.n
+    : kindLabel(item.kind);
+  return '<span class="label">' + label + '</span>' +
+    '<h1 class="title">' + (page ? page.title : item.pageTitle || item.title) + '</h1>' +
+    (item.maker ? '<span class="caption">' + item.maker + '</span>' : '');
 }
 
 var CONTAINERS = {
-  'neotone-one-manual': [
+  'neotone-manual': [
     { title: 'Part 1. The Instrument', pages: [
       ['Tonefields and the body'], ['Connections and controls'], ['Turning on and off, and charging'], ['Handling']] },
     { title: 'Part 2. Playing', pages: [
@@ -134,7 +142,7 @@ var CONTAINERS = {
     { title: 'Part 3. Connecting to the Interface', pages: [
       ['Connecting to a WiFi hotspot'], ['Login to the interface'], ['Using the interface']] },
     { title: 'Part 4. The Interface Menus', pages: [
-      ['Instrument Menu'], ['Connection Menu'], ['Scales Menu', 'neotone-one-manual-4-3.html', 'scales-menu'], ['Tone and Touch Menu'],
+      ['Instrument Menu'], ['Connection Menu'], ['Scales Menu', 'neotone-manual-4-3.html', 'scales-menu'], ['Tone and Touch Menu'],
       ['MIDI Mapping Menu'], ['External Control Menu'], ['Audio Recording Menu'], ['Effects Menu']] },
     { title: 'Part 5. Reference', pages: [
       ['Included accessories'], ['Technical specifications'], ['Troubleshooting']] }
@@ -192,7 +200,7 @@ function pageTiles(q) {
 }
 
 function nextHtml(item, page) {
-  if (page) return page.next ? tileHtml(kindLabel(item.kind), page.next.title, hrefAttrs(page.next.href)) : '';
+  if (page) return page.next ? tileHtml(item.title + ' ' + page.next.n, page.next.title, hrefAttrs(page.next.href)) : '';
   return tilesFor(item.next || []);
 }
 
@@ -200,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var item = ITEMS.find(function (i) { return i.id === document.body.dataset.item; });
   if (!item) return;
   var page = document.body.dataset.page && containerPage(item.id, document.body.dataset.page);
-  document.title = item.title + (page ? ' ' + page.n : '') + ' · Neotone';
+  document.title = (page ? page.title + ' · ' : '') + item.title + ' · Neotone';
   var fill = function (id, html) {
     var el = document.getElementById(id);
     if (el) el.innerHTML = html();

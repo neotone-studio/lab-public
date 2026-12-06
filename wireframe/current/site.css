@@ -1,19 +1,18 @@
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../../media/fonts/InterVariable.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: italic; font-weight: 100 900; font-display: swap; src: url('../../media/fonts/InterVariable-Italic.woff2') format('woff2'); }
+
 :root { --ink: #111; --line: #d9d9d9; --muted: #4f4f4f; --green: #2a7a2a; --max: 1180px; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
-body { background: #fff; color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+body { background: #fff; color: var(--ink); font-family: Inter, system-ui, Arial, sans-serif; font-optical-sizing: none; }
 button, input, select, textarea { font-family: inherit; }
 
 .title { font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
 .head { font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; }
 .head a:hover { color: var(--muted); }
 .caption { font-size: 13px; line-height: 1.5; color: var(--muted); }
-.kicker {
-  display: block; margin-bottom: 8px;
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--muted);
-}
+.label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
 
 .link { color: var(--muted); border-bottom: 1px solid var(--line); }
 .link:hover { color: var(--ink); border-bottom-color: var(--ink); }
@@ -63,7 +62,6 @@ nav { position: sticky; top: 0; z-index: 10; background: #fff; }
 .row-3 .tile { aspect-ratio: 1; }
 .tile-single { max-width: 420px; margin: 24px auto 0; text-align: left; }
 .tile-single .tile { aspect-ratio: 16 / 9; }
-.stack { display: grid; gap: 20px; }
 .hero {
   display: flex; align-items: center; justify-content: center;
   aspect-ratio: 21 / 9; background: #f2f2f2;
@@ -186,8 +184,9 @@ a.hero:hover { background: #ececec; }
   .hero { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 420px) {
-  nav .tabs { justify-content: space-between; gap: 8px 10px; }
+  nav .tabs { justify-content: space-between; gap: 8px; }
+  .hero-name { font-size: 10vw; }
 }
-@media (max-width: 340px) {
-  .hero-name { font-size: 36px; }
+@media (max-width: 359px) {
+  nav .tabs a { font-size: 12px; }
 }

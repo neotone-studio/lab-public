@@ -89,7 +89,8 @@
     document.querySelector('.search input').value = q;
 
     if (tag || q) {
-      byId('state').innerHTML = (tag ? 'Tagged ' + tag[1] : 'Results for “' + q + '”') + '<a class="link" href="index.html">Clear</a>';
+      byId('state').textContent = tag ? 'Tagged ' + tag[1] : 'Results for “' + q + '”';
+      byId('state').insertAdjacentHTML('beforeend', '<a class="link" href="index.html">Clear</a>');
       var found = libraryItems('all', tag, q).map(itemTile).concat(q ? pageTiles(q) : []);
       if (found.length) {
         startPager(byId('tiles'), found, 12);
@@ -100,7 +101,7 @@
     } else if (kind) {
       document.title = kindLabel(kind) + ' · Neotone';
       byId('kind-title').textContent = kindLabel(kind);
-      byId('tiles').innerHTML = libraryItems(kind).map(itemTile).join('');
+      byId('tiles').innerHTML = libraryItems(kind).map(plainTile).join('');
       byId('rest').hidden = false;
       startPager(byId('rest-tiles'), ITEMS.filter(function (i) { return i.kind !== kind; }).map(itemTile), 6);
     } else {
