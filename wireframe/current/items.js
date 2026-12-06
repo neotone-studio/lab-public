@@ -1,12 +1,6 @@
 "use strict";
 
-var KINDS = [
-  ['tonefield', 'Tonefield'],
-  ['artists', 'Artists'],
-  ['technique', 'Technique'],
-  ['guides', 'Guides'],
-  ['workshop', 'Workshop']
-];
+var FEATURE = { title: '[Offer]', href: '#' };
 
 function kindLabel(id) { return KINDS.find(function (k) { return k[0] === id; })[1]; }
 
@@ -20,7 +14,7 @@ var ITEMS = [
   { id: 'artist-plays-scale', kind: 'artists', title: '[Artist] plays [scale]', href: '#', maker: '[Artist]',
     desc: '[Performance]',
     tags: { scale: ['[Scale]'], person: ['[Artist]'] } },
-  { id: 'neotone-foundations', kind: 'technique', title: 'Neotone Foundations Course', byline: true, href: 'neotone-foundations.html', maker: 'Dan Mulqueen',
+  { id: 'neotone-foundations', kind: 'guides', title: 'Neotone Foundations course', byline: true, href: 'neotone-foundations.html', maker: 'Dan Mulqueen',
     desc: '[Course description]',
     tags: { technique: ['[Technique]'], person: ['Dan Mulqueen'] } },
   { id: 'what-is-a-handpan-scale', kind: 'tonefield', title: 'What is a handpan scale?', href: '#', maker: '[Author]',
@@ -33,7 +27,7 @@ var ITEMS = [
   { id: 'artist-in-conversation', kind: 'artists', title: '[Artist], in conversation', href: '#', maker: '[Artist]',
     desc: '[Interview]',
     tags: { person: ['[Artist]'] } },
-  { id: 'the-kurd-scale-family', kind: 'tonefield', title: 'The Kurd Scale Family', href: '#', maker: '[Author]',
+  { id: 'the-kurd-scale-family', kind: 'tonefield', title: 'The Kurd scale family', href: '#', maker: '[Author]',
     desc: '[Description]',
     tags: { scale: ['Kurd'] } },
   { id: 'neotone-one-manual', kind: 'guides', title: 'Neotone One Manual', href: 'neotone-one-manual.html', maker: 'Neotone',
@@ -42,10 +36,10 @@ var ITEMS = [
   { id: 'bach-on-a-handpan', kind: 'tonefield', title: 'Bach on a handpan?', href: '#', maker: 'David Forrest',
     desc: 'At the end of an unassuming street in Győrújbarát, a village in the northwest of Hungary, a very unusual instrument fills the living room of an otherwise unassuming house.',
     tags: {} },
-  { id: 'marci-video', kind: 'technique', title: '[Title]', href: '#', maker: 'Marci, a Neotone builder',
+  { id: 'marci-video', kind: 'guides', title: '[Title]', href: '#', maker: 'Marci, a Neotone builder',
     desc: '[Ambient music with pedals]',
     tags: { ability: ['Effects'], person: ['Marci'] } },
-  { id: 'midi-and-control', kind: 'guides', title: 'MIDI and Control', href: '#', maker: 'Neotone',
+  { id: 'midi-and-control', kind: 'guides', title: 'MIDI and control', href: '#', maker: 'Neotone',
     desc: '[MIDI and pedal input]',
     tags: { ability: ['MIDI'] } },
   { id: 'accidentally-microtonal', kind: 'tonefield', title: 'Accidentally microtonal', href: '#', maker: 'David Forrest',
@@ -60,16 +54,22 @@ var ITEMS = [
   { id: 'three-journeys', kind: 'tonefield', title: 'Three journeys of discovery', href: '#', maker: 'David Forrest',
     desc: 'Nobody was shown how to make a handpan. Not the second time it was discovered, and not the third.',
     tags: {} },
-  { id: 'scales-deeper-dive', kind: 'guides', title: 'Scales Deeper Dive', href: '#', maker: 'Neotone',
+  { id: 'scales-deeper-dive', kind: 'guides', title: 'Scales deeper dive', href: '#', maker: 'Neotone',
     desc: '[Second scales walkthrough]',
     tags: { ability: ['Scales'] } },
   { id: 'e-sabye-18', kind: 'tonefield', title: 'E Sabye 18', href: '#', maker: '[Curator]',
     desc: '[Scale family history]',
-    tags: { scale: ['E Sabye 18'] } }
+    tags: { scale: ['E Sabye 18'] } },
+  { id: 'from-the-editor', kind: 'tonefield', title: 'From the editor', href: '#', maker: '[Editor]',
+    desc: '[What Tonefield is]',
+    tags: {} },
+  { id: 'about', kind: 'workshop', title: 'Neotone at a glance', href: 'about.html', maker: 'Neotone',
+    desc: '[Description]',
+    tags: {} }
 ];
 
 var PINNED = {
-  tonefield: ['bach-on-a-handpan', 'three-journeys'],
+  tonefield: ['from-the-editor', 'bach-on-a-handpan', 'three-journeys'],
   guides: ['neotone-one-manual']
 };
 
@@ -93,31 +93,26 @@ function linkAttrs(i) {
   return hrefAttrs(i.href) + (i.external ? ' target="_blank" rel="noopener"' : '');
 }
 
-function tileHtml(kind, title, attrs) {
+function tileHtml(label, title, attrs) {
   return '<a class="tile" ' + attrs + '>' +
     '<div class="tile-media"></div>' +
     '<div class="tile-text">' +
-      '<span class="kicker">' + kindLabel(kind) + '</span>' +
+      '<span class="kicker">' + label + '</span>' +
       '<span class="head">' + title + '</span>' +
     '</div></a>';
 }
 
 function itemTile(i) {
-  return tileHtml(i.kind, i.title + (i.byline ? ' by ' + i.maker : '') + (i.external ? ' &nearr;' : ''), linkAttrs(i));
+  return tileHtml(kindLabel(i.kind), i.title + (i.byline ? ' by ' + i.maker : '') + (i.external ? ' &nearr;' : ''), linkAttrs(i));
+}
+
+function productTile() {
+  return tileHtml('Instrument', PRODUCT.name, hrefAttrs(PRODUCT.href));
 }
 
 function tilesFor(ids) {
   return ids.map(function (id) {
     return itemTile(ITEMS.find(function (i) { return i.id === id; }));
-  }).join('');
-}
-
-function tileRows(items, rows) {
-  var next = 0;
-  return rows.map(function (cols) {
-    var row = items.slice(next, next + cols);
-    next += cols;
-    return '<div class="tiles row-' + cols + '">' + row.map(itemTile).join('') + '</div>';
   }).join('');
 }
 
@@ -183,8 +178,21 @@ function contentsHtml(id) {
   }).join('');
 }
 
+function pageTiles(q) {
+  var tiles = [];
+  Object.keys(CONTAINERS).forEach(function (id) {
+    var item = ITEMS.find(function (i) { return i.id === id; });
+    containerPages(id).forEach(function (page) {
+      if (page.title.toLowerCase().indexOf(q.toLowerCase()) >= 0) {
+        tiles.push(tileHtml(item.title + ' ' + page.n, page.title, hrefAttrs(page.href)));
+      }
+    });
+  });
+  return tiles;
+}
+
 function nextHtml(item, page) {
-  if (page) return page.next ? tileHtml(item.kind, page.next.title, hrefAttrs(page.next.href)) : '';
+  if (page) return page.next ? tileHtml(kindLabel(item.kind), page.next.title, hrefAttrs(page.next.href)) : '';
   return tilesFor(item.next || []);
 }
 

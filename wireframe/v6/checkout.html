@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Neotone</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-section="one">
+
+  <nav></nav>
+
+  <main class="frame">
+    <h1 class="title">Checkout</h1>
+
+    <div class="measure">
+      <div class="block">
+        <p class="caption">Your selection</p>
+        <div id="checkout-items"></div>
+        <div class="sel-total" id="checkout-total" style="display: none;">
+          <span>Total</span><span id="checkout-total-amount"></span>
+        </div>
+        <p id="checkout-empty" class="caption" style="display: none;">
+          Your selection is empty. <a class="link" href="one.html">Back to the instrument &rarr;</a>
+        </p>
+      </div>
+
+      <div class="note">
+        <p class="caption">Shopify checkout</p>
+        <p class="caption">From here the page is Shopify&rsquo;s: destination country and VAT, discount or referral code, delivery details, payment. Prices carry over with VAT for the country chosen on the instrument page.</p>
+        <button class="cta" id="checkout-cta" onclick="handleCheckout()">Continue to checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="site.js"></script>
+  <script>
+    function renderCheckout() {
+      const items = getSelItems();
+      const any = items.length > 0;
+      document.getElementById('checkout-items').innerHTML = items.map(selItemHtml).join('');
+      document.getElementById('checkout-total-amount').textContent = selSum(items);
+      document.getElementById('checkout-total').style.display = any ? 'flex' : 'none';
+      document.getElementById('checkout-empty').style.display = any ? 'none' : 'block';
+      document.getElementById('checkout-cta').disabled = !any;
+    }
+    function onSelectionChange() { renderCheckout(); }
+    function handleCheckout() { alert("Shopify checkout from here."); }
+
+    renderCheckout();
+  </script>
+</body>
+</html>

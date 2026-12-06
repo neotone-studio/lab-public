@@ -3,22 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neotone One · Neotone</title>
+  <title>Neotone</title>
   <link rel="stylesheet" href="site.css">
   <style>
-    /* ---- Page sections ----
-       Real structure at real type scale, holding placeholder words. Nothing here
-       is a labelled box describing what will go in it: dropping copy in should
-       not require touching layout. Chrome only where it carries information. */
     .sec { margin-bottom: 88px; }
-    /* The instrument and its interface are one description in two parts, so the
-       specs and neOS sit together rather than a section apart. */
     .sec.specs-strip { margin-bottom: 0; }
     .sec:last-child { margin-bottom: 0; }
 
-
-    /* 2 · Specs strip. Hairlines between cells, no outer box: the dividers carry
-       the information, the box was only decoration. */
     .specs-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .spec-cell { padding: 22px 24px 24px 0; border-right: 1px solid var(--line); cursor: pointer; }
     .spec-cell:last-child { border-right: none; padding-right: 0; }
@@ -30,16 +21,12 @@
     }
     .spec-value { font-size: 13px; line-height: 1.45; }
 
-    /* 3 · Orientation. One measure of prose, centred, no heading. */
     .editorial { max-width: 620px; margin-left: auto; margin-right: auto; }
-    /* Full width, like the strip it belongs to. The prose inside keeps a
-       reading measure of its own. */
     .neos-text { font-size: 16px; line-height: 1.7; margin: 0; max-width: 620px; }
     .neos-text a { border-bottom: 1px solid var(--line); }
     .neos-text a:hover { border-bottom-color: var(--ink); }
     .editorial-text { font-size: 17px; line-height: 1.75; margin: 0; }
 
-    /* 6 · What happens next, with purchase terms beneath it. */
     .sec > .head { margin-bottom: 22px; }
     .steps-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
     .step-cell { padding: 22px 24px 26px 0; border-right: 1px solid var(--line); }
@@ -52,9 +39,6 @@
     .terms-q { margin: 0 0 26px; font-size: 17px; font-weight: 400; text-align: center; }
     .terms-a { margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted); }
 
-    /* 7 · Play one first, as a fork. */
-    /* One centred family: the statement never outranks the page opening, and the
-       subtitle and text step down from it. */
     .sec-line {
       margin: 0 auto 48px; max-width: 720px; text-align: center;
       font-size: 21px; font-weight: 400; line-height: 1.5; letter-spacing: -0.01em;
@@ -72,13 +56,6 @@
       .choose-head { font-size: 26px; }
     }
 
-    /* ================================================================
-       Purchase machinery, ported from v1/one.html.
-       See v1/site-structure.md for the component reference.
-       ================================================================ */
-
-    .hidden { display: none; }
-
     .block-label {
       margin: 0 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.08em; color: var(--muted);
@@ -94,7 +71,6 @@
     textarea.q-field { resize: vertical; }
     .q-block .opt { margin-top: 8px; }
 
-    /* ---- Selection: each wood a complete instrument, listed ---- */
     .choose-head {
       margin: 0 0 36px; text-align: center;
       font-size: 30px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em;
@@ -115,7 +91,6 @@
     .wood-note { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
     .instrument-price { margin: 0 0 12px; font-size: 13px; }
 
-    /* ---- From stock: the same species, already realized; smaller and quieter ---- */
     .stock-block { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
     .stock-label {
       display: block; margin-bottom: 8px;
@@ -147,10 +122,7 @@
       padding: 12px 0; border-bottom: 1px solid var(--line);
     }
     .stock-notify .notify-desc { margin: 0; font-size: 12px; color: var(--muted); }
-    .wf-toggle { font-size: 11px; font-style: italic; color: var(--muted); cursor: pointer; background: none; border: none; padding: 0; margin: 10px 0 0; }
-    .wf-toggle:hover { text-decoration: underline; }
 
-    /* ---- Accessories ---- */
     .acc-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
     .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
     .acc-card { border: 1px solid var(--line); display: flex; flex-direction: column; }
@@ -185,8 +157,6 @@
       font-size: 21px; font-style: italic; line-height: 1.5; color: var(--muted);
     }
     .sec.neos { border: none; border-bottom: 1px solid var(--line); padding: 0; }
-    /* Kicker over title, the figure the whole site uses. The category is
-       software; the name is neOS. */
     .neos-kicker {
       display: block; margin-bottom: 12px;
       font-size: 11px; font-weight: 700; text-transform: uppercase;
@@ -200,15 +170,10 @@
       margin: 0 0 8px; font-size: 12px; line-height: 1.5;
       color: var(--muted);
     }
-    /* Rows share a height and the body is a column, so the description takes
-       whatever space is left and the links land on one line across every card. */
     .artists-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; grid-auto-rows: 1fr; }
     .artist-card { border: 1px solid var(--line); display: flex; flex-direction: column; }
     .artist-img { width: 100%; height: 180px; background: var(--line); flex-shrink: 0; }
     .artist-card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
-    /* Kicker over name, the same figure the feed uses. The country is the
-       thing a reader is scanning for, so it goes above rather than trailing
-       the name behind a separator. */
     .artist-kicker {
       display: block; margin-bottom: 6px;
       font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
@@ -262,29 +227,25 @@
     .spec-diagram-note { max-width: 420px; padding: 0 24px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
     .way { max-width: 620px; margin: 0 auto 72px; text-align: center; }
     .way:last-of-type { margin-bottom: 0; }
-    /* A way and the grid it introduces belong together, so they sit close;
-       the gap that separates one way from the next goes under the grid. */
     #places { margin-bottom: 26px; }
     #places-list { margin-bottom: 76px; }
     .terms-box { max-width: 620px; }
   </style>
 </head>
-<body data-section="one">
+<body data-section="mutant">
 
   <nav></nav>
 
   <main class="frame">
 
-    <header class="sec hero"><h1 class="hero-name">Neotone One</h1></header>
+    <header class="sec hero"><h1 class="hero-name" id="product-name"></h1></header>
 
-    <!-- 2 · Orientation -->
     <section class="sec editorial">
       <p class="editorial-text">The Neotone One is an electronic musical instrument with a hardwood body. It is both a percussion and a pitch instrument. Each of its twenty tonefields captures the pressure, location, and gesture of every touch. It grew out of rebuilding the acoustic handpan in another medium, and that study is what gives it the nuance of acoustic playing inside electronic music.</p>
       <p class="editorial-pull">The feeling is extraordinary. Your musical instinct takes over from the first touch, and the skill you can develop has no limit.</p>
       <p class="editorial-text">The software comes with hundreds of scales and lets you build your own. Every tonefield can be calibrated to the way you play, and you can extend the instrument over MIDI.</p>
     </section>
 
-    <!-- 3 · Specs strip -->
     <section class="sec specs-strip">
       <div class="spec-cell" onclick="specFocus(this, 'Material')">
         <span class="spec-label">Material</span>
@@ -306,14 +267,9 @@
         <span class="spec-label">Lead time</span>
         <span class="spec-value">~60 days, or from stock when available.</span>
       </div>
-      <div class="spec-diagram-box"><span class="spec-diagram-note" id="spec-diagram-caption">Interactive product diagram: select a spec above to highlight.</span></div>
+      <div class="spec-diagram-box"><span class="spec-diagram-note" id="spec-diagram-caption"></span></div>
     </section>
 
-    <!-- 3b · neOS. The software is part of the instrument today, so it is
-         named here, on the instrument, rather than given a place in the nav.
-         The day it ships on its own it becomes a product, and Instruments gets a
-         sibling called Software. Until then this block is where a reader learns
-         the name. -->
     <section class="sec neos">
       <div class="neos-body">
         <span class="neos-kicker">Software</span>
@@ -323,13 +279,6 @@
       </div>
     </section>
 
-    <!-- 4 · Selection. Each wood is a complete instrument, a potential object,
-         with its own image, price and Add to Selection: a selection among
-         finished things rather than a configuration of one abstract thing.
-         Stock follows as a separate block, the same species already realized.
-         The country and referral code are one line of apparatus above the
-         list, and every price on the page follows them; the breakdown appears
-         at checkout. -->
     <section class="sec" id="selection">
       <p class="choose-head">Choose your instrument</p>
 
@@ -340,9 +289,6 @@
 
       <div class="instruments" id="woods"></div>
 
-      <!-- 4b · From stock: instruments that already exist. Rows come from
-           STOCK in the script; three show, the rest behind a toggle, and the
-           empty state with its preview toggle is a wireframe device. -->
       <div class="stock-block" id="from-stock">
         <span class="stock-label">From stock</span>
         <p class="stock-line">Occasionally we have finished instruments ready to ship.</p>
@@ -361,7 +307,6 @@
             <span class="subscribe-confirm">You're on the list</span>
           </form>
         </div>
-        <button class="wf-toggle" id="stock-preview" onclick="toggleStockEmpty()">Preview: no stock available &uarr;</button>
       </div>
 
       <div class="acc-section">
@@ -371,8 +316,6 @@
       </div>
     </section>
 
-    <!-- 5 · What happens next, with purchase terms. Beside the selection,
-         because terms belong next to the ask. -->
     <section class="sec">
       <h2 class="head">What happens next</h2>
       <div class="steps-strip">
@@ -411,9 +354,6 @@
       </div>
     </section>
 
-    <!-- 6 · Play one first: the retail network. Neotone has no shops, so the
-         people below are where the instrument can be met. Shops join the same
-         grid the day a partnership is real, and not before. -->
     <section class="sec" id="play-one">
       <h2 class="head">Play one first</h2>
       <p class="sec-line">If you&rsquo;d like to try a Neotone One, there are three ways.</p>
@@ -443,14 +383,10 @@
       </div>
     </section>
 
-    <!-- 7 · Out into Tonefield. The last gesture of the page where you buy the
-         instrument is an invitation to read, not another prompt to buy: the
-         commercial flow runs one direction and this is the door. When Anima
-         ships, other instruments come first and this follows them. -->
     <section class="sec">
       <p class="sec-line">The Neotone One grew out of the craft and culture of the handpan. That&nbsp;exploration continues in the Library.</p>
       <div class="tiles row-3" id="library-tiles"></div>
-      <p class="more"><a class="link" href="library.html">More &rarr;</a></p>
+      <p class="more"><a class="link" href="index.html">More &rarr;</a></p>
     </section>
 
     <section class="coda" id="updates"></section>
@@ -461,17 +397,12 @@
   <script src="items.js"></script>
   <script src="site.js"></script>
   <script>
+    document.title = PRODUCT.name + ' · Neotone';
+    document.getElementById('product-name').textContent = PRODUCT.name;
     document.getElementById('neos-tiles').innerHTML = tilesFor(['scales-menu', 'midi-and-control', 'gesture-and-neomidi']);
     document.getElementById('workshop-tile').innerHTML = tilesFor(['the-workshop']);
     document.getElementById('library-tiles').innerHTML = tilesFor(['transformation-alchemy-mystery', 'artist-plays-scale', 'neotone-foundations']);
 
-    /* ================================================================
-       Purchase machinery, ported from v1/one.html.
-       ================================================================ */
-
-    var stockEmptyVisible = false;
-
-    /* Stock is data. Each entry is an instrument that already exists. */
     var STOCK = [
       { serial: "Serial No. 821", wood: "Walnut",   img: "walnut",   price: 3800, bstock: false, note: "Played in workshop sessions. No cosmetic marks. Full warranty." },
       { serial: "Serial No. 873", wood: "Cherry",   img: "cherry",   price: 3980, bstock: false, note: "Studio instrument. Light playing wear on upper rim. Full warranty." },
@@ -482,11 +413,6 @@
       { serial: "Serial No. 955", wood: "Cherry",   img: "cherry",   price: 3960, bstock: false, note: "Played at one festival. No cosmetic marks. Full warranty." }
     ];
     var STOCK_SHOWN = 3;
-
-    /* Accessories are data rather than markup, rendered once beneath the
-       selection, and cards are built with addEventListener
-       rather than inline onclick so names containing quotes cannot break
-       attribute parsing. */
 
     function renderAccessories() {
       ['acc-grid'].forEach(function(gridId) {
@@ -539,8 +465,6 @@
       });
     }
 
-    /* Every displayed price follows the destination country. Elements carry
-       data-raw (ex VAT). Referral codes are entered at checkout. */
     function updatePrices() {
       document.querySelectorAll('[data-raw]').forEach(function(el) {
         el.textContent = selPrice(parseFloat(el.getAttribute('data-raw')));
@@ -556,9 +480,6 @@
       renderSelection();
     }
 
-    /* Each instrument adds itself. Built to order carries the wood; stock
-       carries the serial. Eligibility travels with the item so a referral
-       code at checkout knows what it may touch; B-stock is never eligible. */
     function stockItem(item) {
       return { name: 'Neotone One', detail: 'From Stock \u00b7 ' + item.serial + ' \u00b7 ' + item.wood,
         rawBase: item.price, discountEligible: !item.bstock };
@@ -604,6 +525,8 @@
         row.appendChild(btn);
         list.appendChild(row);
       });
+      document.getElementById('stock-available').hidden = !STOCK.length;
+      document.getElementById('stock-empty-state').hidden = STOCK.length > 0;
       var more = document.getElementById('stock-more');
       more.style.display = STOCK.length > STOCK_SHOWN ? '' : 'none';
       more.innerHTML = 'Show all stock (' + STOCK.length + ') &darr;';
@@ -612,12 +535,6 @@
       var expanded = document.getElementById('stock-list').classList.toggle('stock-expanded');
       btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all stock (' + STOCK.length + ') &darr;';
     }
-    function toggleStockEmpty() {
-      stockEmptyVisible = !stockEmptyVisible;
-      document.getElementById("stock-available").classList.toggle("hidden", stockEmptyVisible);
-      document.getElementById("stock-empty-state").hidden = !stockEmptyVisible;
-      document.getElementById("stock-preview").innerHTML = stockEmptyVisible ? 'Preview: show stock instruments &uarr;' : 'Preview: no stock available &uarr;';
-    }
 
     function toggleAccessories(btn) {
       var grid = btn.closest('.acc-section').querySelector('.acc-grid');
@@ -625,9 +542,6 @@
       btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all accessories &darr;';
     }
 
-    /* ---- Init ----
-       Order matters: accessory cards must exist before updatePrices()
-       can find their [data-raw] elements, which changeVATCountry() triggers. */
     document.getElementById('vat-country').innerHTML = Object.keys(VAT_NAMES).map(function(c) {
       return '<option value="' + c + '">' + VAT_NAMES[c] + '</option>';
     }).join('');
@@ -635,16 +549,6 @@
     renderAccessories();
     renderStock();
     changeVATCountry(selCountry());
-
-
-    /* ---------------------------------------------------------------
-       The network, from the company's ambassador list: active only.
-       Two components, because they answer different questions. A place
-       has an address you can travel to. A person is someone you write to.
-       Descriptions and links are the artists' own public words where they
-       publish them, and absent where they do not, because inventing a
-       sentence about a real person is worse than showing none.
-       --------------------------------------------------------------- */
 
     const PLACES = [
       { name: 'Handpan Studio Amsterdam', where: 'T.T. Neveritaweg 57, Amsterdam', country: 'Netherlands',
@@ -752,9 +656,6 @@
       document.getElementById('artist-filters').innerHTML = REGIONS.map(([k, label], i) =>
         '<button class="opt' + (i === 0 ? ' active' : '') + '" onclick="filterArtists(\'' + k + '\',this)">' + label + '</button>'
       ).join('');
-      /* The wireframe shows only artists whose own public words we have, so no
-         card carries an invented sentence about a real person. The full list
-         stays in ARTISTS: adding a description is what puts someone on the page. */
       const shown = ARTISTS.filter(a => a.d);
       grid.innerHTML = shown.map((a, i) =>
         '<div class="artist-card artist' + (i >= VISIBLE ? ' artist-extra' : '') + '" data-region="' + a.r + '">' +
@@ -801,8 +702,6 @@
       btn.textContent = detail.classList.contains("open") ? "Collapse" : "Expand";
     }
 
-    /* What the diagram would say beside each highlighted part. The strip
-       stays short; the detail lives here, where a reader has asked for it. */
     const SPEC_NOTES = {
       'Material':  '3.7 kg in walnut, 4.2 kg in ash. 47 cm across, 16 cm tall.',
       'Sound':     'Up to 1,240 samples in a scale, and every strike mixes several by where and how hard it lands. Stereo line out and headphones. Eight hours on a battery, four to charge.',

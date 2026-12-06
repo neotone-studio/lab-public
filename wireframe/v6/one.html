@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neotone One · Neotone</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    /* ---- Page sections ----
+       Real structure at real type scale, holding placeholder words. Nothing here
+       is a labelled box describing what will go in it: dropping copy in should
+       not require touching layout. Chrome only where it carries information. */
+    .sec { margin-bottom: 88px; }
+    /* The instrument and its interface are one description in two parts, so the
+       specs and neOS sit together rather than a section apart. */
+    .sec.specs-strip { margin-bottom: 0; }
+    .sec:last-child { margin-bottom: 0; }
+
+
+    /* 2 · Specs strip. Hairlines between cells, no outer box: the dividers carry
+       the information, the box was only decoration. */
+    .specs-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .spec-cell { padding: 22px 24px 24px 0; border-right: 1px solid var(--line); cursor: pointer; }
+    .spec-cell:last-child { border-right: none; padding-right: 0; }
+    .spec-cell:not(:first-child) { padding-left: 24px; }
+    .spec-label {
+      display: block; margin-bottom: 7px;
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--muted);
+    }
+    .spec-value { font-size: 13px; line-height: 1.45; }
+
+    /* 3 · Orientation. One measure of prose, centred, no heading. */
+    .editorial { max-width: 620px; margin-left: auto; margin-right: auto; }
+    /* Full width, like the strip it belongs to. The prose inside keeps a
+       reading measure of its own. */
+    .neos-text { font-size: 16px; line-height: 1.7; margin: 0; max-width: 620px; }
+    .neos-text a { border-bottom: 1px solid var(--line); }
+    .neos-text a:hover { border-bottom-color: var(--ink); }
+    .editorial-text { font-size: 17px; line-height: 1.75; margin: 0; }
+
+    /* 6 · What happens next, with purchase terms beneath it. */
+    .sec > .head { margin-bottom: 22px; }
+    .steps-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+    .step-cell { padding: 22px 24px 26px 0; border-right: 1px solid var(--line); }
+    .step-cell:last-child { border-right: none; padding-right: 0; }
+    .step-cell:not(:first-child) { padding-left: 24px; }
+    .step-number { display: block; margin-bottom: 12px; font-size: 22px; color: var(--muted); }
+    .step-title { margin: 0 0 7px; font-size: 13px; font-weight: 700; }
+    .step-desc { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+    .terms { margin: 34px auto 0; max-width: 620px; }
+    .terms-q { margin: 0 0 26px; font-size: 17px; font-weight: 400; text-align: center; }
+    .terms-a { margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted); }
+
+    /* 7 · Play one first, as a fork. */
+    /* One centred family: the statement never outranks the page opening, and the
+       subtitle and text step down from it. */
+    .sec-line {
+      margin: 0 auto 48px; max-width: 720px; text-align: center;
+      font-size: 21px; font-weight: 400; line-height: 1.5; letter-spacing: -0.01em;
+    }
+    .way-title { margin: 0 0 12px; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; }
+    .way-text { margin: 0 0 16px; font-size: 16px; line-height: 1.7; }
+    .path-cta { font-size: 14px; cursor: pointer; }
+    .path-cta:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .specs-strip, .steps-strip { grid-template-columns: 1fr; }
+      .spec-cell, .step-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .spec-cell:not(:first-child), .step-cell:not(:first-child) { padding-left: 0; }
+      .spec-cell:last-child, .step-cell:last-child { border-bottom: none; }
+      .choose-head { font-size: 26px; }
+    }
+
+    /* ================================================================
+       Purchase machinery, ported from v1/one.html.
+       See v1/site-structure.md for the component reference.
+       ================================================================ */
+
+    .hidden { display: none; }
+
+    .block-label {
+      margin: 0 0 6px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+    }
+    .block-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+    .opt {
+      border: 1px solid var(--line); background: #fff; padding: 7px 10px;
+      font-size: 12px; cursor: pointer;
+    }
+    .opt.active { background: #f4f4f4; border-color: #999; }
+    .q-field { width: 100%; border: 1px solid var(--line); padding: 8px; margin-top: 6px; font-size: 13px; }
+    textarea.q-field { resize: vertical; }
+    .q-block .opt { margin-top: 8px; }
+
+    /* ---- Selection: each wood a complete instrument, listed ---- */
+    .choose-head {
+      margin: 0 0 36px; text-align: center;
+      font-size: 30px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em;
+    }
+    .pricing { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .pricing select { border: 1px solid var(--line); padding: 3px 6px; font-size: 12px; background: #fff; color: var(--ink); }
+    .instruments { margin-bottom: 4px; }
+    .instrument {
+      display: grid; grid-template-columns: 1fr 1fr 240px; gap: 0 20px; align-items: start;
+      padding: 22px 0; border-top: 1px solid var(--line);
+    }
+    .instrument:last-child { border-bottom: 1px solid var(--line); }
+    .instrument img { width: 100%; aspect-ratio: 6 / 5; object-fit: contain; display: block; background: #fff; }
+    .instrument-body { padding: 2px 0 0 12px; }
+    .instrument-kind { display: block; margin-bottom: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .instrument-name { margin: 0 0 6px; font-size: 16px; }
+    .instrument-name .wood-name { font-weight: 700; }
+    .wood-note { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .instrument-price { margin: 0 0 12px; font-size: 13px; }
+
+    /* ---- From stock: the same species, already realized; smaller and quieter ---- */
+    .stock-block { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .stock-label {
+      display: block; margin-bottom: 8px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--muted);
+    }
+    .stock-line { margin: 0 0 14px; max-width: 620px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .stock-row {
+      display: grid; grid-template-columns: 96px 1fr auto auto; gap: 0 16px; align-items: center;
+      padding: 10px 0; border-top: 1px solid var(--line);
+    }
+    .stock-row:last-child { border-bottom: 1px solid var(--line); }
+    .stock-row.stock-extra { display: none; }
+    .stock-list.stock-expanded .stock-row.stock-extra { display: grid; }
+    .stock-row img { width: 96px; height: 64px; object-fit: cover; display: block; background: var(--line); }
+    .stock-row-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .stock-row-serial { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .stock-row-wood { font-size: 13px; font-weight: 700; }
+    .stock-row-note { font-size: 11px; color: var(--muted); line-height: 1.4; font-style: italic; }
+    .stock-row-price { font-size: 13px; text-align: right; white-space: nowrap; }
+    .stock-row .opt { font-size: 11px; padding: 5px 8px; }
+    .bstock-badge {
+      display: inline-block; border: 1px solid #aaa; padding: 0 5px;
+      font-size: 9px; color: #555; margin-left: 4px; vertical-align: middle; letter-spacing: 0;
+    }
+    .stock-empty-head { margin: 0 0 4px; font-size: 14px; font-style: italic; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stock-notify {
+      display: grid; grid-template-columns: 1fr auto; gap: 0 24px; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+    }
+    .stock-notify .notify-desc { margin: 0; font-size: 12px; color: var(--muted); }
+    .wf-toggle { font-size: 11px; font-style: italic; color: var(--muted); cursor: pointer; background: none; border: none; padding: 0; margin: 10px 0 0; }
+    .wf-toggle:hover { text-decoration: underline; }
+
+    /* ---- Accessories ---- */
+    .acc-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .acc-card { border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .acc-card.acc-extra { display: none; }
+    .acc-grid.acc-expanded .acc-card.acc-extra { display: flex; }
+    .acc-swatch { width: 100%; aspect-ratio: 1; background: #d4d4d4; }
+    .acc-body { padding: 8px 10px 10px; display: flex; flex-direction: column; flex: 1; }
+    .acc-name { margin: 0 0 4px; font-size: 12px; font-weight: 700; }
+    .acc-desc { margin: 0 0 6px; font-size: 10px; color: var(--muted); line-height: 1.4; flex: 1; }
+    .acc-price { margin: 0 0 8px; font-size: 12px; }
+    .acc-included { margin: 0; font-size: 12px; }
+    .acc-btn { font-size: 11px; padding: 5px 8px; margin-top: auto; align-self: flex-start; }
+
+    .talk-block { border: 1px dashed #aaa; padding: 14px; margin-bottom: 14px; }
+
+    @media (max-width: 980px) {
+      .acc-grid { grid-template-columns: repeat(2, 1fr); }
+      .instrument { grid-template-columns: 1fr 1fr; gap: 12px 12px; }
+      .instrument-body { grid-column: 1 / -1; padding-left: 0; }
+      .pricing { justify-content: flex-start; flex-wrap: wrap; }
+      .stock-row { grid-template-columns: 64px 1fr; gap: 4px 12px; }
+      .stock-row img { width: 64px; height: 43px; }
+      .stock-row-price, .stock-row .opt { grid-column: 2; justify-self: start; text-align: left; }
+      .stock-notify { grid-template-columns: 1fr; gap: 8px 0; }
+      .acc-card.acc-fifth { display: none; }
+      .acc-grid.acc-expanded .acc-card.acc-fifth { display: flex; }
+    }
+
+    .editorial-pull {
+      margin: 1.4em 0; padding-left: 1.25rem;
+      border-left: 1px solid var(--line);
+      font-size: 21px; font-style: italic; line-height: 1.5; color: var(--muted);
+    }
+    .sec.neos { border: none; border-bottom: 1px solid var(--line); padding: 0; }
+    /* Kicker over title, the figure the whole site uses. The category is
+       software; the name is neOS. */
+    .neos-kicker {
+      display: block; margin-bottom: 12px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--muted);
+    }
+    .neos-title { margin: 0 0 16px; font-size: 21px; font-weight: 400; letter-spacing: -0.01em; }
+    .neos-body { padding: 56px 0 32px; }
+    .neos-links { margin-top: 20px; display: flex; gap: 28px; flex-wrap: wrap; }
+    .network { margin-top: 44px; }
+    .place-where {
+      margin: 0 0 8px; font-size: 12px; line-height: 1.5;
+      color: var(--muted);
+    }
+    /* Rows share a height and the body is a column, so the description takes
+       whatever space is left and the links land on one line across every card. */
+    .artists-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; grid-auto-rows: 1fr; }
+    .artist-card { border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .artist-img { width: 100%; height: 180px; background: var(--line); flex-shrink: 0; }
+    .artist-card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+    /* Kicker over name, the same figure the feed uses. The country is the
+       thing a reader is scanning for, so it goes above rather than trailing
+       the name behind a separator. */
+    .artist-kicker {
+      display: block; margin-bottom: 6px;
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .artist-name { margin: 0 0 4px; font-size: 15px; font-weight: 400; line-height: 1.3; }
+    .artist-desc { margin: 0 0 6px; flex: 1; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .session-status {
+      display: inline-block; font-size: 10px;
+      padding: 2px 7px; border: 1px solid var(--line);
+    }
+    .session-status.available { border-color: #333; }
+    .session-status.unavailable { color: #aaa; }
+    .artist-expand {
+      display: block; text-align: right; margin-top: 10px;
+      font-size: 11px;
+      cursor: pointer; background: none; border: none; padding: 0; color: var(--muted);
+    }
+    .artist-expand:hover { text-decoration: underline; }
+    .artist-detail { padding: 0 12px 12px; display: none; border-top: 1px solid var(--line); margin-top: 10px; }
+    .artist-detail.open { display: block; }
+    .artist-links { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .artist-link-btn {
+      border: 1px solid var(--line); background: #fff; padding: 5px 9px;
+      font-size: 11px; cursor: pointer;
+    }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .artist-extra { display: none; }
+    .show-all-btn {
+      display: block; width: 100%; margin-top: 14px; padding: 10px;
+      border: 1px solid var(--line); background: #fff; text-align: center;
+      font-size: 12px;
+      cursor: pointer; color: var(--muted);
+    }
+    .show-all-btn:hover { border-color: #aaa; color: var(--ink); }
+    @media (max-width: 980px) { .artists-grid { grid-template-columns: 1fr; } }
+    .neos-body .tiles { margin-top: 28px; }
+    .q-block { margin: 64px auto 0; padding-top: 34px; border-top: 1px solid var(--line); max-width: 620px; }
+    .q-label {
+      display: block; margin: 0 0 10px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--muted);
+    }
+    .q-desc { margin: 0 0 18px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+    .spec-cell.active { outline: 1px solid var(--ink); outline-offset: -1px; }
+    .spec-diagram-box {
+      grid-column: 1 / -1; width: 100%; margin-top: 24px; aspect-ratio: 2.8 / 1;
+      background: #f3f3f3; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spec-diagram-note { max-width: 420px; padding: 0 24px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
+    .way { max-width: 620px; margin: 0 auto 72px; text-align: center; }
+    .way:last-of-type { margin-bottom: 0; }
+    /* A way and the grid it introduces belong together, so they sit close;
+       the gap that separates one way from the next goes under the grid. */
+    #places { margin-bottom: 26px; }
+    #places-list { margin-bottom: 76px; }
+    .terms-box { max-width: 620px; }
+  </style>
+</head>
+<body data-section="one">
+
+  <nav></nav>
+
+  <main class="frame">
+
+    <header class="sec hero"><h1 class="hero-name">Neotone One</h1></header>
+
+    <!-- 2 · Orientation -->
+    <section class="sec editorial">
+      <p class="editorial-text">The Neotone One is an electronic musical instrument with a hardwood body. It is both a percussion and a pitch instrument. Each of its twenty tonefields captures the pressure, location, and gesture of every touch. It grew out of rebuilding the acoustic handpan in another medium, and that study is what gives it the nuance of acoustic playing inside electronic music.</p>
+      <p class="editorial-pull">The feeling is extraordinary. Your musical instinct takes over from the first touch, and the skill you can develop has no limit.</p>
+      <p class="editorial-text">The software comes with hundreds of scales and lets you build your own. Every tonefield can be calibrated to the way you play, and you can extend the instrument over MIDI.</p>
+    </section>
+
+    <!-- 3 · Specs strip -->
+    <section class="sec specs-strip">
+      <div class="spec-cell" onclick="specFocus(this, 'Material')">
+        <span class="spec-label">Material</span>
+        <span class="spec-value">Hardwood body in ash, oak, mahogany, cherry, or walnut.</span>
+      </div>
+      <div class="spec-cell" onclick="specFocus(this, 'Sound')">
+        <span class="spec-label">Sound</span>
+        <span class="spec-value">Over 1200 unique samples in a single scale.</span>
+      </div>
+      <div class="spec-cell" onclick="specFocus(this, 'Control')">
+        <span class="spec-label">Control</span>
+        <span class="spec-value">20 tonefields sensing pressure, location, and gesture. Fully assignable.</span>
+      </div>
+      <div class="spec-cell" onclick="specFocus(this, 'Scales')">
+        <span class="spec-label">Scales</span>
+        <span class="spec-value">Hundreds curated. Design your own. Adjustable harmonics and crosstalk.</span>
+      </div>
+      <div class="spec-cell" onclick="specFocus(this, 'Lead time')">
+        <span class="spec-label">Lead time</span>
+        <span class="spec-value">~60 days, or from stock when available.</span>
+      </div>
+      <div class="spec-diagram-box"><span class="spec-diagram-note" id="spec-diagram-caption">Interactive product diagram: select a spec above to highlight.</span></div>
+    </section>
+
+    <!-- 3b · neOS. The software is part of the instrument today, so it is
+         named here, on the instrument, rather than given a place in the nav.
+         The day it ships on its own it becomes a product, and Instruments gets a
+         sibling called Software. Until then this block is where a reader learns
+         the name. -->
+    <section class="sec neos">
+      <div class="neos-body">
+        <span class="neos-kicker">Software</span>
+        <h2 class="neos-title">neOS</h2>
+        <p class="neos-text">Included with every Neotone One. This is where you set the instrument&rsquo;s sound and touch, build scales and share them, and connect over MIDI. It updates over your wireless network, and continues to receive new features after it leaves the workshop.</p>
+        <div class="tiles row-3" id="neos-tiles"></div>
+      </div>
+    </section>
+
+    <!-- 4 · Selection. Each wood is a complete instrument, a potential object,
+         with its own image, price and Add to Selection: a selection among
+         finished things rather than a configuration of one abstract thing.
+         Stock follows as a separate block, the same species already realized.
+         The country and referral code are one line of apparatus above the
+         list, and every price on the page follows them; the breakdown appears
+         at checkout. -->
+    <section class="sec" id="selection">
+      <p class="choose-head">Choose your instrument</p>
+
+      <p class="pricing">
+        <span id="vat-note">Prices include 27% VAT for</span>
+        <select id="vat-country" onchange="changeVATCountry(this.value)"></select><span id="vat-tail">.</span>
+      </p>
+
+      <div class="instruments" id="woods"></div>
+
+      <!-- 4b · From stock: instruments that already exist. Rows come from
+           STOCK in the script; three show, the rest behind a toggle, and the
+           empty state with its preview toggle is a wireframe device. -->
+      <div class="stock-block" id="from-stock">
+        <span class="stock-label">From stock</span>
+        <p class="stock-line">Occasionally we have finished instruments ready to ship.</p>
+
+        <div id="stock-available">
+          <div class="stock-list" id="stock-list"></div>
+          <button class="show-all-btn" id="stock-more" onclick="toggleStock(this)"></button>
+        </div>
+        <p class="stock-empty-head" id="stock-empty-state" hidden>No stock instruments available at this time.</p>
+
+        <div class="stock-notify" id="stock-notify">
+          <p class="notify-desc">Get an email when a stock instrument is listed.</p>
+          <form class="field" onsubmit="fieldConfirm(event, 'Stock notification sign-up.')">
+            <input type="email" placeholder="Email address" required />
+            <button type="submit">Notify me</button>
+            <span class="subscribe-confirm">You're on the list</span>
+          </form>
+        </div>
+        <button class="wf-toggle" id="stock-preview" onclick="toggleStockEmpty()">Preview: no stock available &uarr;</button>
+      </div>
+
+      <div class="acc-section">
+        <p class="block-label">Accessories</p>
+        <div class="acc-grid" id="acc-grid"></div>
+        <button class="show-all-btn" onclick="toggleAccessories(this)">Show all accessories &darr;</button>
+      </div>
+    </section>
+
+    <!-- 5 · What happens next, with purchase terms. Beside the selection,
+         because terms belong next to the ask. -->
+    <section class="sec">
+      <h2 class="head">What happens next</h2>
+      <div class="steps-strip">
+        <div class="step-cell">
+          <span class="step-number">1</span>
+          <p class="step-title">Confirmation</p>
+          <p class="step-desc">You'll receive an order confirmation and your serial number by email right away. Your place in the production sequence is secured.</p>
+        </div>
+        <div class="step-cell">
+          <span class="step-number">2</span>
+          <p class="step-title">Workshop contact</p>
+          <p class="step-desc">Someone from the workshop will reach out to confirm your order and answer questions before the build begins.</p>
+        </div>
+        <div class="step-cell">
+          <span class="step-number">3</span>
+          <p class="step-title">Build</p>
+          <p class="step-desc">Your instrument enters production. You'll receive updates as it progresses.</p>
+        </div>
+        <div class="step-cell">
+          <span class="step-number">4</span>
+          <p class="step-title">Delivery</p>
+          <p class="step-desc">You will receive a tracking number once your instrument ships, as well as support for customs and other logistics.</p>
+        </div>
+      </div>
+      <div class="terms terms-box">
+        <p class="terms-q">Can I change my mind?</p>
+        <p class="terms-a">Yes, at any point. Before your instrument is built, during production, or within two weeks after delivery. Cancel or return for a full refund, no explanation required.</p>
+      </div>
+      <div class="q-block">
+        <span class="q-label">Questions</span>
+        <p class="q-desc">Anything this page has not covered, reach out and someone from the workshop will reply.</p>
+        <input class="q-field" placeholder="Your name" />
+        <input class="q-field" placeholder="Email" />
+        <textarea class="q-field" rows="3" placeholder="Your question or message"></textarea>
+        <button class="opt" onclick="alert('Sends to the workshop inbox.')">Send</button>
+      </div>
+    </section>
+
+    <!-- 6 · Play one first: the retail network. Neotone has no shops, so the
+         people below are where the instrument can be met. Shops join the same
+         grid the day a partnership is real, and not before. -->
+    <section class="sec" id="play-one">
+      <h2 class="head">Play one first</h2>
+      <p class="sec-line">If you&rsquo;d like to try a Neotone One, there are three ways.</p>
+      <div class="way">
+        <span class="step-number">1</span>
+        <h3 class="way-title">Visit our Budapest workshop</h3>
+        <p class="way-text">Tour the production process and play our collection of stock instruments. Sessions are by appointment, write us to arrange a time.</p>
+        <a class="path-cta" onclick="alert('Opens an email to the workshop.')">Write to us &rarr;</a>
+        <div class="tile-single" id="workshop-tile"></div>
+      </div>
+      <div class="way" id="places">
+        <span class="step-number">2</span>
+        <h3 class="way-title">Visit a partner location</h3>
+        <p class="way-text">Studios, schools and showrooms that keep an instrument and offer in-person sessions. Contact the location to arrange a time.</p>
+      </div>
+      <div class="artists-grid" id="places-list"></div>
+
+      <div class="way" id="artist-directory">
+        <span class="step-number">3</span>
+        <h3 class="way-title">Reach out to a Neotone artist</h3>
+        <p class="way-text">Neotone artists can speak with you about the instrument in your native language and answer questions. Artists can also provide a code that takes five percent off your purchase.</p>
+      </div>
+      <div class="network">
+        <div class="opt-row" id="artist-filters"></div>
+        <div id="artists" class="artists-grid"></div>
+        <button class="show-all-btn" id="show-all-btn" onclick="toggleShowAll(this)">Show all artists</button>
+      </div>
+    </section>
+
+    <!-- 7 · Out into Tonefield. The last gesture of the page where you buy the
+         instrument is an invitation to read, not another prompt to buy: the
+         commercial flow runs one direction and this is the door. When Anima
+         ships, other instruments come first and this follows them. -->
+    <section class="sec">
+      <p class="sec-line">The Neotone One grew out of the craft and culture of the handpan. That&nbsp;exploration continues in the Library.</p>
+      <div class="tiles row-3" id="library-tiles"></div>
+      <p class="more"><a class="link" href="library.html">More &rarr;</a></p>
+    </section>
+
+    <section class="coda" id="updates"></section>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="items.js"></script>
+  <script src="site.js"></script>
+  <script>
+    document.getElementById('neos-tiles').innerHTML = tilesFor(['scales-menu', 'midi-and-control', 'gesture-and-neomidi']);
+    document.getElementById('workshop-tile').innerHTML = tilesFor(['the-workshop']);
+    document.getElementById('library-tiles').innerHTML = tilesFor(['transformation-alchemy-mystery', 'artist-plays-scale', 'neotone-foundations']);
+
+    /* ================================================================
+       Purchase machinery, ported from v1/one.html.
+       ================================================================ */
+
+    var stockEmptyVisible = false;
+
+    /* Stock is data. Each entry is an instrument that already exists. */
+    var STOCK = [
+      { serial: "Serial No. 821", wood: "Walnut",   img: "walnut",   price: 3800, bstock: false, note: "Played in workshop sessions. No cosmetic marks. Full warranty." },
+      { serial: "Serial No. 873", wood: "Cherry",   img: "cherry",   price: 3980, bstock: false, note: "Studio instrument. Light playing wear on upper rim. Full warranty." },
+      { serial: "Serial No. 907", wood: "Oak",      img: "oak",      price: 3100, bstock: true,  note: "Minor cosmetic marking on lower body. Fully functional. Same warranty applies." },
+      { serial: "Serial No. 912", wood: "Mahogany", img: "mahagony", price: 3800, bstock: false, note: "Returned within the two weeks, unplayed. Full warranty." },
+      { serial: "Serial No. 934", wood: "Mahogany", img: "mahagony", price: 3850, bstock: false, note: "Demonstration instrument from a partner location. Full warranty." },
+      { serial: "Serial No. 941", wood: "Walnut",   img: "walnut",   price: 3600, bstock: true,  note: "Small finish blemish on the underside. Fully functional. Same warranty applies." },
+      { serial: "Serial No. 955", wood: "Cherry",   img: "cherry",   price: 3960, bstock: false, note: "Played at one festival. No cosmetic marks. Full warranty." }
+    ];
+    var STOCK_SHOWN = 3;
+
+    /* Accessories are data rather than markup, rendered once beneath the
+       selection, and cards are built with addEventListener
+       rather than inline onclick so names containing quotes cannot break
+       attribute parsing. */
+
+    function renderAccessories() {
+      ['acc-grid'].forEach(function(gridId) {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+        grid.innerHTML = '';
+        ACCESSORIES.forEach(function(a) {
+          const card = document.createElement('div');
+          card.className = 'acc-card' + (a.vis ? ' ' + a.vis : '');
+
+          const swatch = document.createElement('div');
+          swatch.className = 'acc-swatch';
+          card.appendChild(swatch);
+
+          const body = document.createElement('div');
+          body.className = 'acc-body';
+
+          const nm = document.createElement('p');
+          nm.className = 'acc-name';
+          nm.textContent = a.name;
+          body.appendChild(nm);
+
+          const ds = document.createElement('p');
+          ds.className = 'acc-desc';
+          ds.textContent = a.desc;
+          body.appendChild(ds);
+
+          if (a.included) {
+            const inc = document.createElement('p');
+            inc.className = 'acc-included';
+            inc.textContent = 'Included';
+            body.appendChild(inc);
+          } else {
+            const pr = document.createElement('p');
+            pr.className = 'acc-price';
+            pr.setAttribute('data-raw', a.price);
+            pr.textContent = 'EUR ' + a.price;
+            body.appendChild(pr);
+
+            const btn = document.createElement('button');
+            btn.className = 'opt acc-btn';
+            btn.textContent = 'Add to Selection';
+            btn.addEventListener('click', function() { addToSelection(accessoryItem(a)); });
+            body.appendChild(btn);
+          }
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    /* Every displayed price follows the destination country. Elements carry
+       data-raw (ex VAT). Referral codes are entered at checkout. */
+    function updatePrices() {
+      document.querySelectorAll('[data-raw]').forEach(function(el) {
+        el.textContent = selPrice(parseFloat(el.getAttribute('data-raw')));
+      });
+      var rate = VAT_RATES[selCountry()];
+      document.getElementById('vat-note').textContent = rate === null ? 'No VAT for' : 'Prices include ' + Math.round(rate * 100) + '% VAT for';
+      document.getElementById('vat-tail').textContent = rate === null ? '. Import duties may apply.' : '.';
+    }
+    function changeVATCountry(val) {
+      setSelCountry(val);
+      document.getElementById('vat-country').value = val;
+      updatePrices();
+      renderSelection();
+    }
+
+    /* Each instrument adds itself. Built to order carries the wood; stock
+       carries the serial. Eligibility travels with the item so a referral
+       code at checkout knows what it may touch; B-stock is never eligible. */
+    function stockItem(item) {
+      return { name: 'Neotone One', detail: 'From Stock \u00b7 ' + item.serial + ' \u00b7 ' + item.wood,
+        rawBase: item.price, discountEligible: !item.bstock };
+    }
+
+    function renderWoods() {
+      document.getElementById('woods').innerHTML = WOODS.map(function(w, i) {
+        var alt = 'Neotone One in ' + w.name.toLowerCase();
+        return '<div class="instrument">' +
+          '<img src="../../media/finish/neotone-' + w.img + '-01.png" alt="' + alt + '" />' +
+          '<img src="../../media/finish/neotone-' + w.img + '-02.png" alt="' + alt + ', underside" />' +
+          '<div class="instrument-body">' +
+            '<span class="instrument-kind">Built to order</span>' +
+            '<p class="instrument-name">Neotone One &middot; <span class="wood-name">' + w.name + '</span></p>' +
+            '<p class="wood-note">' + w.note + '</p>' +
+            '<p class="instrument-price" data-raw="' + w.price + '"></p>' +
+            '<button class="opt" onclick="addToSelection(woodItem(WOODS[' + i + ']))">Add to Selection</button>' +
+          '</div></div>';
+      }).join('');
+    }
+
+    function renderStock() {
+      var list = document.getElementById('stock-list');
+      list.innerHTML = '';
+      STOCK.forEach(function(item, i) {
+        var row = document.createElement('div');
+        row.className = 'stock-row' + (i >= STOCK_SHOWN ? ' stock-extra' : '');
+        var img = document.createElement('img');
+        img.src = '../../media/finish/neotone-' + item.img + '-01.png'; img.alt = item.serial;
+        row.appendChild(img);
+        var body = document.createElement('span'); body.className = 'stock-row-body';
+        var serial = document.createElement('span'); serial.className = 'stock-row-serial'; serial.textContent = item.serial;
+        if (item.bstock) { var badge = document.createElement('span'); badge.className = 'bstock-badge'; badge.textContent = 'B-stock'; serial.appendChild(badge); }
+        var wood = document.createElement('span'); wood.className = 'stock-row-wood'; wood.textContent = item.wood;
+        var note = document.createElement('span'); note.className = 'stock-row-note'; note.textContent = item.note;
+        body.appendChild(serial); body.appendChild(wood); body.appendChild(note);
+        row.appendChild(body);
+        var price = document.createElement('span'); price.className = 'stock-row-price';
+        price.setAttribute('data-raw', item.price);
+        row.appendChild(price);
+        var btn = document.createElement('button'); btn.className = 'opt'; btn.textContent = 'Add to Selection';
+        btn.addEventListener('click', function() { addToSelection(stockItem(item)); });
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+      var more = document.getElementById('stock-more');
+      more.style.display = STOCK.length > STOCK_SHOWN ? '' : 'none';
+      more.innerHTML = 'Show all stock (' + STOCK.length + ') &darr;';
+    }
+    function toggleStock(btn) {
+      var expanded = document.getElementById('stock-list').classList.toggle('stock-expanded');
+      btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all stock (' + STOCK.length + ') &darr;';
+    }
+    function toggleStockEmpty() {
+      stockEmptyVisible = !stockEmptyVisible;
+      document.getElementById("stock-available").classList.toggle("hidden", stockEmptyVisible);
+      document.getElementById("stock-empty-state").hidden = !stockEmptyVisible;
+      document.getElementById("stock-preview").innerHTML = stockEmptyVisible ? 'Preview: show stock instruments &uarr;' : 'Preview: no stock available &uarr;';
+    }
+
+    function toggleAccessories(btn) {
+      var grid = btn.closest('.acc-section').querySelector('.acc-grid');
+      var expanded = grid.classList.toggle('acc-expanded');
+      btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all accessories &darr;';
+    }
+
+    /* ---- Init ----
+       Order matters: accessory cards must exist before updatePrices()
+       can find their [data-raw] elements, which changeVATCountry() triggers. */
+    document.getElementById('vat-country').innerHTML = Object.keys(VAT_NAMES).map(function(c) {
+      return '<option value="' + c + '">' + VAT_NAMES[c] + '</option>';
+    }).join('');
+    renderWoods();
+    renderAccessories();
+    renderStock();
+    changeVATCountry(selCountry());
+
+
+    /* ---------------------------------------------------------------
+       The network, from the company's ambassador list: active only.
+       Two components, because they answer different questions. A place
+       has an address you can travel to. A person is someone you write to.
+       Descriptions and links are the artists' own public words where they
+       publish them, and absent where they do not, because inventing a
+       sentence about a real person is worse than showing none.
+       --------------------------------------------------------------- */
+
+    const PLACES = [
+      { name: 'Handpan Studio Amsterdam', where: 'T.T. Neveritaweg 57, Amsterdam', country: 'Netherlands',
+        desc: 'Showroom, beginner workshops and private lessons. Founded by Joris Cohen and Deniz Kavafoglu, who met playing on the Museumplein.',
+        url: 'https://handpanstudio.com' },
+      { name: 'Handpan.live', where: 'Neckarstraße 102, Ludwigsburg', country: 'Germany',
+        desc: 'Marius Bechtold runs workshops for beginners and advanced players, jam evenings and an open study group. Instruments to try, rent or buy.',
+        url: 'https://handpan.live' },
+      { name: 'Seelenklang Zentrum', where: 'Steinhalde 7, Freiburg', country: 'Germany',
+        desc: 'Benjamin Schwettmann&rsquo;s sound centre, where handpan lessons sit alongside gong and singing bowl work.',
+        url: 'https://seelenklang-zentrum.de' },
+      { name: 'David Lesage', where: 'Paris, 20th arrondissement', country: 'France',
+        desc: 'Showroom of the musician, pedagogue and inventor behind Handpan Constellation Studio.',
+        url: 'https://lesagedavid.fr' },
+      { name: 'Handpancenter België', where: '', country: 'Belgium',
+        desc: 'Jeroen Baeken teaches individually and in groups, and keeps the largest selection of handpans in Belgium.',
+        url: 'https://handpancenter.be' },
+      { name: 'Handpan Oase Allgäu', where: 'Memmingen', country: 'Germany',
+        desc: 'Tobias Mrzyk has worked with handpans since 2009. Rentals and sales; the showroom is closed at present, consultation by phone.',
+        url: 'https://handpan-verleih.de' }
+    ];
+
+    const ARTISTS = [
+      { n: 'Adam Ethereal',        c: 'USA',         r: 'americas' },
+      { n: 'Adrian Högström', c: 'Sweden',  r: 'europe' },
+      { n: 'Alem',                 c: 'France',      r: 'europe' },
+      { n: 'Amarok',               c: 'Spain',       r: 'europe' },
+      { n: 'Amy Naylor',           c: 'UK',          r: 'europe' },
+      { n: 'Berno van der Wal',    c: 'Netherlands', r: 'europe',
+        d: 'Runs the Online Handpan School. “I created this school to help others find what music gave me: a voice, a rhythm, and a sense of inner peace.”',
+        l: [['Handpan School','https://handpanschool.online'],['YouTube','https://www.youtube.com/@Handpanschoolonline'],['Instagram','https://instagram.com/handpanschoolonline']] },
+      { n: 'Bo Bayer',             c: 'Germany',     r: 'europe' },
+      { n: 'Bronkar Lee',          c: 'USA',         r: 'americas' },
+      { n: 'Cajonico',             c: 'Israel',      r: 'asia' },
+      { n: 'Chopperlin Soulwave',  c: 'Taiwan',      r: 'asia' },
+      { n: 'Cosmyte',              c: 'France',      r: 'europe' },
+      { n: 'Daniel Waples',        c: 'USA',         r: 'americas',
+        d: 'Performs as Hang in Balance and has played in more than fifty countries. Sees the handpan as an instrument of inner journeys.',
+        l: [['Hang in Balance','https://hanginbalance.com'],['Instagram','https://instagram.com/hanginbalance'],['Bandcamp','https://hanginbalance.bandcamp.com']] },
+      { n: 'Danny Cudd',           c: 'UK',          r: 'europe',
+        d: 'Half of Hang Massive, touring Beyond The Horizon.',
+        l: [['Hang Massive','https://hangmassive.com'],['Instagram','https://www.instagram.com/hangmassive'],['YouTube','https://www.youtube.com/hangmassive']] },
+      { n: 'Golsa Nazari',         c: 'Iran',        r: 'asia',
+        d: 'Handpan player, composer and teacher, blending Persian and Middle Eastern influences with modern soundscapes.',
+        l: [] },
+      { n: 'Handpan360',           c: 'USA',         r: 'americas' },
+      { n: 'Hernán Suárez', c: 'Peru',     r: 'americas' },
+      { n: 'Ismael Barredo',       c: 'Spain',       r: 'europe' },
+      { n: 'Ivan Judas',           c: 'Croatia',     r: 'europe' },
+      { n: 'James Hunter Crossley',c: 'UK',          r: 'europe' },
+      { n: 'Kabeção',    c: 'Portugal',    r: 'europe',
+        d: 'Teaches through the Pantam School and develops custom instruments with Yishama.',
+        l: [['Website','https://www.kabecao.com'],['Instagram','https://www.instagram.com/kabecaohandpan/'],['YouTube','https://www.youtube.com/user/Kabexon']] },
+      { n: 'Lavinia Gerster',      c: 'Germany',     r: 'europe' },
+      { n: 'Lucas Fanchon',        c: 'France',      r: 'europe' },
+      { n: 'Maja Wlazly',          c: 'Poland',      r: 'europe' },
+      { n: 'Mar Loi',              c: 'Spain',       r: 'europe' },
+      { n: 'Marco Kögel',     c: 'Germany',     r: 'europe',
+        d: 'Runs Circularts, booking artists and running handpan workshops at venues across the region.',
+        l: [['Circularts','https://circularts.com']] },
+      { n: 'Megatone',             c: 'France',      r: 'europe' },
+      { n: 'Nadayana',             c: 'Romania',     r: 'europe',
+        d: '“Translating the voices of handpan and gong into a momentum, a refreshing healing soundscape.” Also composes for theatre and film.',
+        l: [['Website','https://nadayana.com'],['YouTube','https://youtube.com/Nadayana'],['Instagram','https://instagram.com/nadayanamusic']] },
+      { n: 'Paco Casas',           c: 'Spain',       r: 'europe' },
+      { n: 'Reo Matsumoto',        c: 'Japan',       r: 'asia' },
+      { n: 'Roni Vybeshift',       c: 'USA',         r: 'americas' },
+      { n: 'Sandro Rocca',         c: 'Italy',       r: 'europe' },
+      { n: 'Sjaak van Dam',        c: 'Netherlands', r: 'europe',
+        d: 'Drummer and handpan player, teaching handpan.',
+        l: [['Website','https://sjaakvandam.nl']] },
+      { n: 'Taylor Sol',           c: 'Australia',   r: 'oceania',
+        d: '“A musician, sound alchemist and mentor devoted to creating musical experiences that guide you toward greater joy, presence, and connection.”',
+        l: [['Website','https://taylorsol.love'],['Instagram','https://instagram.com/taylorthesol'],['YouTube','https://youtube.com/@taylorsol']] },
+      { n: 'Waagal',               c: 'France',      r: 'europe' },
+      { n: 'Walter Scalzone',      c: 'UAE',         r: 'asia' },
+      { n: 'Yaima',                c: 'USA',         r: 'americas',
+        d: 'Cascadian electronic duo based in Seattle.',
+        l: [['Website','https://www.yaimamusic.com']] }
+    ];
+
+    const REGIONS = [['all','All'],['europe','Europe'],['americas','Americas'],['asia','Asia'],['oceania','Oceania']];
+    const VISIBLE = 6;
+
+    function renderPlaces() {
+      const el = document.getElementById('places-list');
+      if (!el) return;
+      el.innerHTML = PLACES.map(p =>
+        '<div class="artist-card">' +
+          '<div class="artist-img"></div>' +
+          '<div class="artist-card-body">' +
+            '<span class="artist-kicker">' + p.country + '</span>' +
+            '<p class="artist-name">' + p.name + '</p>' +
+            (p.where ? '<p class="place-where">' + p.where + '</p>' : '') +
+            '<p class="artist-desc">' + p.desc + '</p>' +
+            '<div class="artist-links"><a class="artist-link-btn" href="' + p.url +
+              '" target="_blank" rel="noopener">Website</a></div>' +
+          '</div>' +
+        '</div>').join('');
+    }
+
+    function renderArtists() {
+      const grid = document.getElementById('artists');
+      if (!grid) return;
+      document.getElementById('artist-filters').innerHTML = REGIONS.map(([k, label], i) =>
+        '<button class="opt' + (i === 0 ? ' active' : '') + '" onclick="filterArtists(\'' + k + '\',this)">' + label + '</button>'
+      ).join('');
+      /* The wireframe shows only artists whose own public words we have, so no
+         card carries an invented sentence about a real person. The full list
+         stays in ARTISTS: adding a description is what puts someone on the page. */
+      const shown = ARTISTS.filter(a => a.d);
+      grid.innerHTML = shown.map((a, i) =>
+        '<div class="artist-card artist' + (i >= VISIBLE ? ' artist-extra' : '') + '" data-region="' + a.r + '">' +
+          '<div class="artist-img"></div>' +
+          '<div class="artist-card-body">' +
+            '<span class="artist-kicker">' + a.c + '</span>' +
+            '<p class="artist-name">' + a.n + '</p>' +
+            '<p class="artist-desc">' + a.d + '</p>' +
+            (a.l ? '<div class="artist-links">' + a.l.map(([t, h]) =>
+              '<a class="artist-link-btn" href="' + h + '"' +
+              (h.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>').join('') + '</div>' : '') +
+          '</div>' +
+        '</div>').join('');
+    }
+
+    renderPlaces();
+    renderArtists();
+
+    var currentFilter = "all";
+    var showAllActive = false;
+
+      function filterArtists(filter, button) {
+      currentFilter = filter;
+      document.querySelectorAll(".artist").forEach(function(card) {
+        var isExtra = card.classList.contains("artist-extra");
+        if (!showAllActive && isExtra) { card.style.display = "none"; return; }
+        var show = filter === "all" || card.getAttribute("data-region") === filter;
+        card.style.display = show ? "flex" : "none";
+      });
+      document.querySelectorAll(".opt-row .opt").forEach(function(b) { b.classList.remove("active"); });
+      if (button) button.classList.add("active");
+    }
+
+    function toggleShowAll(btn) {
+      showAllActive = !showAllActive;
+      var activeBtn = document.querySelector(".opt-row .opt.active");
+      filterArtists(currentFilter, activeBtn);
+      btn.textContent = showAllActive ? "Show fewer" : "Show all artists";
+    }
+
+    function toggleArtist(id, btn) {
+      var detail = document.getElementById(id);
+      detail.classList.toggle("open");
+      btn.textContent = detail.classList.contains("open") ? "Collapse" : "Expand";
+    }
+
+    /* What the diagram would say beside each highlighted part. The strip
+       stays short; the detail lives here, where a reader has asked for it. */
+    const SPEC_NOTES = {
+      'Material':  '3.7 kg in walnut, 4.2 kg in ash. 47 cm across, 16 cm tall.',
+      'Sound':     'Up to 1,240 samples in a scale, and every strike mixes several by where and how hard it lands. Stereo line out and headphones. Eight hours on a battery, four to charge.',
+      'Control':   'Position to within a centimetre, force to within a gram, about five milliseconds from strike to sound. The wooden body senses too: eighteen areas, and six MIDI control surfaces. MIDI in and out on DIN and USB, and a pedal input.',
+      'Scales':    'Hundreds in the gallery, from players and from acoustic makers. Build your own, and choose the recording each note is played from.',
+      'Lead time': 'Built to order in about sixty days. Stock instruments ship now.'
+    };
+    function specFocus(cell, label) {
+      document.querySelectorAll(".spec-cell").forEach(function(c){ c.classList.remove("active"); });
+      cell.classList.add("active");
+      document.getElementById("spec-diagram-caption").textContent = label + ": " + (SPEC_NOTES[label] || "");
+    }
+
+  </script>
+</body>
+</html>

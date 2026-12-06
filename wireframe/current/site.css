@@ -116,14 +116,12 @@ a.hero:hover { background: #ececec; }
 .coda p { margin: 0 0 18px; font-size: 17px; line-height: 1.6; }
 
 .block { border: 1px solid var(--line); padding: 16px; margin-bottom: 14px; }
-.note { border: 1px dashed #aaa; padding: 16px; margin-bottom: 14px; }
-.block > .caption, .note > .caption { display: block; margin-bottom: 10px; }
+.block > .caption { display: block; margin-bottom: 10px; }
 .cta {
   display: block; width: 100%; padding: 12px; background: var(--ink); color: #fff;
   border: none; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
 }
 .cta:disabled { background: var(--line); color: var(--muted); cursor: default; }
-.note .cta { margin-top: 14px; }
 
 .sel-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.12); z-index: 100; display: none; }
 .sel-overlay.open { display: block; }
@@ -163,11 +161,8 @@ a.hero:hover { background: #ececec; }
   display: flex; justify-content: space-between; gap: 32px;
   align-items: flex-end; align-items: last baseline;
 }
-.footer-nav { display: flex; flex-direction: column; gap: 20px; }
 .footer-sign { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
-.footer-sections, .footer-utility { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 22px; }
-.footer-sections a { font-size: 13px; color: #fff; cursor: pointer; }
-.footer-sections a:hover { opacity: 0.55; }
+.footer-utility { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 22px; }
 .footer-utility a { font-size: 12px; color: rgba(255,255,255,0.55); cursor: pointer; }
 .footer-utility a:hover { color: #fff; }
 .footer-inner .mark img { height: 18px; filter: invert(1); opacity: 0.55; }
@@ -189,4 +184,10 @@ a.hero:hover { background: #ececec; }
   .row-2 .tile, .row-3 .tile { aspect-ratio: 3 / 2; }
   .tile-text { left: 18px; right: 18px; bottom: 16px; }
   .hero { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 420px) {
+  nav .tabs { justify-content: space-between; gap: 8px 10px; }
+}
+@media (max-width: 340px) {
+  .hero-name { font-size: 36px; }
 }

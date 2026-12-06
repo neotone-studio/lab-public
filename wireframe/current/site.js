@@ -14,7 +14,7 @@ const WOODS = [
 const ACCESSORIES = [
   { name: 'Neotone Semi-Rigid Case', desc: 'Safely transport and store your Neotone One', included: true },
   { name: 'Charger',                 desc: '12 V adapter', included: true },
-  { name: 'Donut Stand',             desc: 'Low profile protection when playing on a flat surface', price: 25 }, /* price to confirm */
+  { name: 'Donut Stand',             desc: 'Low profile protection when playing on a flat surface', price: 25 },
   { name: 'Desktop Stand',           desc: 'For tabletop display and cable organization', price: 12 },
   { name: 'Intech Knot',             desc: 'Midi USB host for controlling Neotone One with external instruments', price: 80, vis: 'acc-fifth' },
   { name: 'Headphone “L” Adapter', desc: 'Low profile headphone connection', price: 2,  vis: 'acc-extra' },
@@ -23,12 +23,27 @@ const ACCESSORIES = [
   { name: 'Neotone Carry Bag',       desc: 'Lightweight canvas bag for everyday transport', price: 28, vis: 'acc-extra' }
 ];
 
-const SECTIONS = [['one', 'One', 'one.html'], ['anima', 'Anima', '#'], ['library', 'Library', 'library.html']];
+const PRODUCT = { name: 'Neotone Mutant', short: 'Mutant', href: 'one.html' };
+
+const KINDS = [
+  ['tonefield', 'Tonefield'],
+  ['artists', 'Artists'],
+  ['guides', 'Guides'],
+  ['workshop', 'Workshop']
+];
+
+const SECTIONS = [['mutant', PRODUCT.short, PRODUCT.href]].concat(KINDS.map(k => [k[0], k[1], 'index.html?kind=' + k[0]]));
 
 const MARK = '<a class="mark" href="index.html"><img src="../../media/svg_wordmarks/neotone.svg" alt="Neotone"></a>';
 
 function hrefAttrs(href) {
   return 'href="' + href + '"' + (href === '#' ? ' onclick="pieceLink(event)"' : '');
+}
+
+function currentSection() {
+  const d = document.body.dataset;
+  if (d.item) return ITEMS.find(i => i.id === d.item).kind;
+  return d.section || new URLSearchParams(location.search).get('kind');
 }
 
 function sectionLinks() {
@@ -44,14 +59,11 @@ const NAV = `
 
 const FOOTER = `
   <div class="footer-inner">
-    <div class="footer-nav">
-      <div class="footer-sections">${sectionLinks()}</div>
-      <div class="footer-utility">
-        <a href="about.html">About</a>
-        <a href="updates.html">Updates</a>
-        <a onclick="utilityLink('Contact')">Contact</a>
-        <a onclick="utilityLink('Legal')">Legal</a>
-      </div>
+    <div class="footer-utility">
+      <a href="about.html">About</a>
+      <a href="updates.html">Updates</a>
+      <a onclick="utilityLink('Contact')">Contact</a>
+      <a onclick="utilityLink('Legal')">Legal</a>
     </div>
     <div class="footer-sign">
       ${MARK}
@@ -135,7 +147,7 @@ function saveSelItems(items) {
   try { localStorage.setItem('neotone_sel', JSON.stringify(items)); } catch (e) {}
 }
 function woodItem(w) {
-  return { name: 'Neotone One', detail: 'Built to Order · ' + w.name, rawBase: w.price, discountEligible: true };
+  return { name: PRODUCT.name, detail: 'Built to Order · ' + w.name, rawBase: w.price, discountEligible: true };
 }
 function accessoryItem(a) {
   return { name: a.name, detail: a.desc, rawBase: a.price, discountEligible: false };
@@ -204,6 +216,7 @@ document.querySelector('nav').innerHTML = NAV;
 document.querySelector('footer').innerHTML = FOOTER;
 document.querySelectorAll('.coda').forEach(el => { el.innerHTML = CODA; });
 document.body.insertAdjacentHTML('beforeend', PANEL);
-document.querySelectorAll('nav .tabs a').forEach(a => a.classList.toggle('current', a.dataset.section === document.body.dataset.section));
+const SECTION = currentSection();
+document.querySelectorAll('nav .tabs a').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));
 seedSelection();
 renderSelection();
