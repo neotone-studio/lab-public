@@ -41,10 +41,6 @@
       .spec-cell:last-child, .step-cell:last-child { border-bottom: none; }
     }
 
-    .opt {
-      border: 1px solid var(--line); background: #fff; padding: 7px 10px;
-      font-size: 12px; cursor: pointer;
-    }
     .opt.active { background: #f4f4f4; border-color: #999; }
     .q-field { width: 100%; border: 1px solid var(--line); padding: 8px; margin-top: 6px; font-size: 13px; }
     textarea.q-field { resize: vertical; }
@@ -56,9 +52,6 @@
       padding: 22px 0; border-top: 1px solid var(--line);
     }
     .instrument:last-child { border-bottom: 1px solid var(--line); }
-    .instrument img { width: 100%; aspect-ratio: 6 / 5; object-fit: contain; display: block; background: #fff; }
-    .uncropped { overflow: hidden; }
-    .uncropped img { object-fit: cover; transform: scale(1.3); }
     .instrument-body { padding: 2px 0 0 12px; }
     .instrument-name { margin: 0 0 6px; font-size: 16px; }
     .instrument-name .wood-name { font-weight: 700; }
@@ -71,8 +64,6 @@
 
     .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 28px; }
     .acc-card { border: 1px solid var(--line); display: flex; flex-direction: column; }
-    .acc-card.acc-extra { display: none; }
-    .acc-grid.acc-expanded .acc-card.acc-extra { display: flex; }
     .acc-swatch { width: 100%; aspect-ratio: 1; background: #d4d4d4; }
     .acc-body { padding: 8px 10px 10px; display: flex; flex-direction: column; flex: 1; }
     .acc-name { margin: 0 0 4px; font-size: 12px; font-weight: 700; }
@@ -85,8 +76,7 @@
       .acc-grid { grid-template-columns: repeat(2, 1fr); }
       .instrument { grid-template-columns: 1fr 1fr; gap: 12px 12px; }
       .instrument-body { grid-column: 1 / -1; padding-left: 0; }
-      .acc-card.acc-fifth { display: none; }
-      .acc-grid.acc-expanded .acc-card.acc-fifth { display: flex; }
+      .acc-card:nth-child(5) { display: none; }
     }
 
     .sec.neos { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
@@ -254,7 +244,7 @@
       <div class="acc-section">
         <h3 class="head">Accessories</h3>
         <div class="acc-grid" id="acc-grid"></div>
-        <button class="show-all-btn" onclick="toggleAccessories(this)">Show all accessories &darr;</button>
+        <a class="show-all-btn" href="shop.html#accessories">Show all accessories &rarr;</a>
       </div>
     </section>
 
@@ -370,9 +360,9 @@
         const grid = document.getElementById(gridId);
         if (!grid) return;
         grid.innerHTML = '';
-        ACCESSORIES.forEach(function(a) {
+        ACCESSORIES.slice(0, 5).forEach(function(a) {
           const card = document.createElement('div');
-          card.className = 'acc-card' + (a.vis ? ' ' + a.vis : '');
+          card.className = 'acc-card';
 
           const swatch = document.createElement('div');
           swatch.className = 'acc-swatch';
@@ -415,11 +405,6 @@
       });
     }
 
-    function woodPhoto(w, n, alt) {
-      var img = '<img src="../../media/finish/neotone-' + w.img + '-0' + n + '.' + (w.ext || 'png') + '" alt="' + alt + '" />';
-      return w.uncropped ? '<div class="uncropped">' + img + '</div>' : img;
-    }
-
     function renderWoods() {
       document.getElementById('woods').innerHTML = WOODS.map(function(w, i) {
         var alt = PRODUCT.name + ' in ' + w.name.toLowerCase();
@@ -433,12 +418,6 @@
             '<button class="opt" onclick="addToSelection(woodItem(WOODS[' + i + ']))">Add to Selection</button>' +
           '</div></div>';
       }).join('');
-    }
-
-    function toggleAccessories(btn) {
-      var grid = btn.closest('.acc-section').querySelector('.acc-grid');
-      var expanded = grid.classList.toggle('acc-expanded');
-      btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all accessories &darr;';
     }
 
     renderWoods();

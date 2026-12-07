@@ -14,15 +14,25 @@ const ACCESSORIES = [
   { name: 'Charger',                 desc: '12 V adapter', included: true },
   { name: 'Donut Stand',             desc: 'Low profile protection when playing on a flat surface', price: 25 },
   { name: 'Desktop Stand',           desc: 'For tabletop display and cable organization', price: 12 },
-  { name: 'Intech Knot',             desc: 'Midi USB host for controlling the Neotone with external instruments', price: 80, vis: 'acc-fifth' },
-  { name: 'Headphone “L” Adapter', desc: 'Low profile headphone connection', price: 2,  vis: 'acc-extra' },
-  { name: 'MIDI DIN Adapter',        desc: 'Connect to classic MIDI hardware', price: 8,  vis: 'acc-extra' },
-  { name: 'Wood Care Kit',           desc: 'Maintain the finish of your instrument', price: 9,  vis: 'acc-extra' },
-  { name: 'Neotone Carry Bag',       desc: 'Lightweight canvas bag for everyday transport', price: 28, vis: 'acc-extra' }
+  { name: 'Intech Knot',             desc: 'Midi USB host for controlling the Neotone with external instruments', price: 80 },
+  { name: 'Headphone “L” Adapter', desc: 'Low profile headphone connection', price: 2 },
+  { name: 'MIDI DIN Adapter',        desc: 'Connect to classic MIDI hardware', price: 8 },
+  { name: 'Wood Care Kit',           desc: 'Maintain the finish of your instrument', price: 9 },
+  { name: 'Neotone Carry Bag',       desc: 'Lightweight canvas bag for everyday transport', price: 28 }
 ];
 
 const PRODUCT = { name: 'Neotone Mutant', short: 'Mutant', href: 'mutant.html' };
 const PRICE_NOTE = '(includes VAT and shipping)';
+
+const MERCH = [
+  { name: '[Art object]',  desc: '[Artist]', price: '[Price]', href: '#', home: true },
+  { name: 'Neotone Shirt', price: '[Price]', home: true },
+  { name: 'Neotone Cup',   price: '[Price]' },
+  { name: 'Neotone Hat',   price: '[Price]' },
+  { name: 'Sticker Pack',  price: '[Price]' }
+];
+const BSTOCK = [{ name: '[B-stock instrument]', desc: '[Condition]', price: '[Price]', href: PRODUCT.href }];
+const DOWNLOADS = [{ name: '[3D-printable file]', desc: '[Description]', price: 'Free', action: 'Get' }];
 
 const KINDS = [
   ['tonefield', 'Tonefield'],
@@ -53,7 +63,10 @@ const NAV = `
   <div class="nav-inner">
     ${MARK}
     <div class="tabs">${sectionLinks()}</div>
-    <button class="sel-nav" id="sel-nav" onclick="openSelectionPanel()">Selection<span class="sel-count" id="sel-count"></span></button>
+    <div class="side">
+      <a href="shop.html" data-section="shop">Shop</a>
+      <button class="sel-nav" id="sel-nav" onclick="openSelectionPanel()">Selection<span class="sel-count" id="sel-count"></span></button>
+    </div>
   </div>`;
 
 const FOOTER = `
@@ -143,6 +156,10 @@ function saveSelItems(items) {
 function woodStatus(w) {
   return w.stock ? ['In stock', 'ships right away'] : ['Built to order', 'about sixty days'];
 }
+function woodPhoto(w, n, alt) {
+  const img = '<img class="wood-photo" src="../../media/finish/neotone-' + w.img + '-0' + n + '.' + (w.ext || 'png') + '" alt="' + alt + '" />';
+  return w.uncropped ? '<div class="uncropped">' + img + '</div>' : img;
+}
 function woodItem(w) {
   return { name: PRODUCT.name, detail: woodStatus(w)[0] + ' · ' + w.name, rawBase: w.price, discountEligible: true };
 }
@@ -215,6 +232,6 @@ document.querySelectorAll('.coda').forEach(el => { el.innerHTML = CODA; });
 document.body.insertAdjacentHTML('beforeend', PANEL);
 document.querySelectorAll('.price-note').forEach(el => { el.textContent = PRICE_NOTE; });
 const SECTION = currentSection();
-document.querySelectorAll('nav .tabs a').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));
+document.querySelectorAll('nav a[data-section]').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));
 seedSelection();
 renderSelection();

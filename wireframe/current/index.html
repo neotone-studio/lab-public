@@ -81,8 +81,12 @@
       var top = FEATURE || { title: PRODUCT.name, href: PRODUCT.href };
       byId('feature').hidden = false;
       byId('feature').innerHTML = '<a class="hero" ' + hrefAttrs(top.href) + '><span class="hero-name">' + top.title + '</span></a>';
+      var tiles = items.slice(lead).map(itemTile);
+      MERCH.filter(function (m) { return m.home; }).forEach(function (m, n) {
+        tiles.splice(2 + 2 * n, 0, tileHtml('Shop', m.name, 'href="shop.html#merchandise"'));
+      });
       byId('lead').innerHTML = (FEATURE ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
-      startPager(byId('tiles'), items.slice(lead).map(itemTile), 6);
+      startPager(byId('tiles'), tiles, 6);
     }
 
     document.querySelector('.search input').value = q;

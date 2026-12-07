@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · Neotone</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .part { margin-top: 56px; scroll-margin-top: 96px; }
+    .part .tiles { row-gap: 40px; }
+    .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; align-content: start; min-width: 0; }
+    .item .tile, .item .label { grid-column: 1 / -1; }
+    .item .tile { display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+    .item .label { margin: 0; }
+    .item .tile > * { width: auto; height: 84%; aspect-ratio: 6 / 5; mix-blend-mode: multiply; }
+    .item .head { font-size: 17px; }
+    .item .in-stock { color: var(--green); }
+    .price { font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+    .actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .actions .opt { color: var(--ink); }
+  </style>
+</head>
+<body data-section="shop">
+
+  <nav></nav>
+
+  <main class="frame">
+    <div class="head-row">
+      <h1 class="title">Shop</h1>
+      <span class="caption">Prices include VAT and shipping</span>
+    </div>
+    <div id="shop"></div>
+
+    <section class="coda"></section>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="site.js"></script>
+  <script>
+    function wood(w) {
+      return { photo: woodPhoto(w, 1, PRODUCT.name + ' in ' + w.name.toLowerCase()), label: PRODUCT.name, name: w.name,
+        line: woodStatus(w).join(', '), stock: w.stock, price: selPrice(w.price), href: PRODUCT.href, item: woodItem(w) };
+    }
+    function other(a) {
+      const priced = typeof a.price === 'number';
+      return { name: a.name, line: a.desc || '', price: priced ? selPrice(a.price) : a.price, href: a.href, action: a.action,
+        item: priced ? accessoryItem(a) : { name: a.name, detail: a.desc || '', price: a.price } };
+    }
+    const GROUPS = [
+      ['instruments', 'Instruments', 'row-2', WOODS.map(wood)],
+      ['b-stock', 'B-stock', 'row-2', BSTOCK.map(other)],
+      ['merchandise', 'Merchandise', 'row-3', MERCH.map(other)],
+      ['accessories', 'Accessories', 'row-3', ACCESSORIES.filter(a => !a.included).map(other)],
+      ['downloads', 'Downloads', 'row-3', DOWNLOADS.map(other)]
+    ];
+    const SHOP = [];
+    function tile(t) {
+      const n = SHOP.push(t.item) - 1;
+      return `<div class="item">
+        ${t.href ? `<a class="tile" ${hrefAttrs(t.href)}>${t.photo || ''}</a>` : '<div class="tile"></div>'}
+        ${t.label ? `<span class="label">${t.label}</span>` : ''}
+        <h3 class="head">${t.name}</h3>
+        <span class="price">${t.price}</span>
+        <span class="caption${t.stock ? ' in-stock' : ''}">${t.line}</span>
+        <div class="actions">
+          ${t.href ? `<a class="opt" ${hrefAttrs(t.href)}>Browse</a>` : ''}
+          <button class="opt" onclick="addToSelection(SHOP[${n}])">${t.action || 'Buy'}</button>
+        </div>
+      </div>`;
+    }
+    document.getElementById('shop').innerHTML = GROUPS.filter(g => g[3].length).map(([id, name, row, tiles]) =>
+      `<section class="part" id="${id}"><h2 class="head">${name}</h2><div class="tiles ${row}">${tiles.map(tile).join('')}</div></section>`).join('');
+  </script>
+</body>
+</html>
