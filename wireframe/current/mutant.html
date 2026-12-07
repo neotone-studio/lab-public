@@ -6,48 +6,39 @@
   <title>Neotone</title>
   <link rel="stylesheet" href="site.css">
   <style>
-    .sec { margin-bottom: 88px; }
-    .sec.specs-strip { margin-bottom: 0; }
+    .sec { margin-bottom: 104px; }
     .sec:last-child { margin-bottom: 0; }
 
     .specs-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .spec-cell { padding: 22px 24px 24px 0; border-right: 1px solid var(--line); cursor: pointer; }
-    .spec-cell:nth-last-child(2) { border-right: none; padding-right: 0; }
+    .spec-cell { padding: 22px 24px 24px 0; border-right: 1px solid var(--line); }
+    .spec-cell:last-child { border-right: none; padding-right: 0; }
     .spec-cell:not(:first-child) { padding-left: 24px; }
     .spec-value { font-size: 15px; line-height: 1.45; }
 
     .editorial { max-width: 620px; margin-left: auto; margin-right: auto; }
-    .neos-text { font-size: 16px; line-height: 1.7; margin: 0; max-width: 620px; }
-    .neos-text a { border-bottom: 1px solid var(--line); }
-    .neos-text a:hover { border-bottom-color: var(--ink); }
-    .editorial-text { font-size: 17px; line-height: 1.75; margin: 0; }
+    .sec > .media { margin-top: 36px; aspect-ratio: 21 / 9; }
+    .specs-strip + .editorial { margin-top: 48px; }
+    #selection, #play-one, #places, #artist-directory { scroll-margin-top: 110px; }
 
-    .sec > .head { margin-bottom: 22px; }
-    .steps-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+    .sec > .title { margin-bottom: 20px; text-align: center; }
+    .sec h3 { margin-bottom: 10px; text-align: center; }
+    .sec > .title, .sec h3, .subtext { text-wrap: balance; }
+    .steps-strip { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
     .step-cell { padding: 22px 24px 26px 0; border-right: 1px solid var(--line); }
     .step-cell:last-child { border-right: none; padding-right: 0; }
     .step-cell:not(:first-child) { padding-left: 24px; }
     .step-number { display: block; margin-bottom: 12px; font-size: 22px; color: var(--muted); }
     .step-title { margin: 0 0 7px; font-size: 13px; font-weight: 700; }
     .step-desc { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
-    .terms { margin: 34px auto 0; max-width: 620px; }
-    .terms-q { margin: 0 0 26px; font-size: 17px; font-weight: 400; text-align: center; }
-    .terms-a { margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted); }
 
-    .sec-line {
-      margin: 0 auto 48px; max-width: 720px; text-align: center;
-      font-size: 21px; font-weight: 400; line-height: 1.5; letter-spacing: -0.01em;
-    }
-    .subhead { margin: 0 0 12px; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; }
-    .way-text { margin: 0 0 16px; font-size: 16px; line-height: 1.7; }
-    .path-cta { font-size: 14px; cursor: pointer; }
-    .path-cta:hover { text-decoration: underline; }
+    .subtext { max-width: 620px; margin: 0 auto 28px; text-align: center; font-size: 16px; line-height: 1.7; }
+    .subtext:last-child { margin-bottom: 0; }
 
     @media (max-width: 980px) {
       .specs-strip, .steps-strip { grid-template-columns: 1fr; }
       .spec-cell, .step-cell { border-right: none; border-bottom: 1px solid var(--line); }
       .spec-cell:not(:first-child), .step-cell:not(:first-child) { padding-left: 0; }
-      .spec-cell:nth-last-child(2), .step-cell:last-child { border-bottom: none; }
+      .spec-cell:last-child, .step-cell:last-child { border-bottom: none; }
     }
 
     .opt {
@@ -59,54 +50,26 @@
     textarea.q-field { resize: vertical; }
     .q-block .opt { margin-top: 8px; }
 
-    .choose-head {
-      margin: 0 0 36px; text-align: center;
-      font-size: 30px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em;
-    }
-    .pricing { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 0 0 22px; font-size: 12px; color: var(--muted); }
-    .pricing select { border: 1px solid var(--line); padding: 3px 6px; font-size: 12px; background: #fff; color: var(--ink); }
-    .instruments { margin-bottom: 4px; }
+    .instruments { margin: 40px 0 4px; }
     .instrument {
-      display: grid; grid-template-columns: 1fr 1fr 240px; gap: 0 20px; align-items: start;
+      display: grid; grid-template-columns: 1fr 1fr 264px; gap: 0 20px; align-items: start;
       padding: 22px 0; border-top: 1px solid var(--line);
     }
     .instrument:last-child { border-bottom: 1px solid var(--line); }
     .instrument img { width: 100%; aspect-ratio: 6 / 5; object-fit: contain; display: block; background: #fff; }
+    .uncropped { overflow: hidden; }
+    .uncropped img { object-fit: cover; transform: scale(1.3); }
     .instrument-body { padding: 2px 0 0 12px; }
     .instrument-name { margin: 0 0 6px; font-size: 16px; }
     .instrument-name .wood-name { font-weight: 700; }
-    .wood-note { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
-    .instrument-price { margin: 0 0 12px; font-size: 13px; }
+    .wood-note { margin: 0 0 20px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .instrument-price { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+    .instrument-status { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+    .instrument-status.in-stock { color: var(--green); }
 
-    .stock-block { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
-    .stock-line { margin: 0 0 14px; max-width: 620px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-    .stock-row {
-      display: grid; grid-template-columns: 96px 1fr auto auto; gap: 0 16px; align-items: center;
-      padding: 10px 0; border-top: 1px solid var(--line);
-    }
-    .stock-row:last-child { border-bottom: 1px solid var(--line); }
-    .stock-row.stock-extra { display: none; }
-    .stock-list.stock-expanded .stock-row.stock-extra { display: grid; }
-    .stock-row img { width: 96px; height: 64px; object-fit: cover; display: block; background: var(--line); }
-    .stock-row-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .stock-row-serial { font-size: 11px; color: var(--muted); }
-    .stock-row-wood { font-size: 13px; font-weight: 700; }
-    .stock-row-note { font-size: 11px; color: var(--muted); line-height: 1.4; font-style: italic; }
-    .stock-row-price { font-size: 13px; text-align: right; white-space: nowrap; }
-    .stock-row .opt { font-size: 11px; padding: 5px 8px; }
-    .bstock-badge {
-      display: inline-block; border: 1px solid #aaa; padding: 0 5px;
-      font-size: 10px; color: #555; margin-left: 4px; vertical-align: middle;
-    }
-    .stock-empty-head { margin: 0 0 4px; font-size: 14px; font-style: italic; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .stock-notify {
-      display: grid; grid-template-columns: 1fr auto; gap: 0 24px; align-items: center;
-      padding: 12px 0; border-bottom: 1px solid var(--line);
-    }
-    .stock-notify .notify-desc { margin: 0; font-size: 12px; color: var(--muted); }
+    .acc-section, .terms, .q-block { margin-top: 64px; }
 
-    .acc-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-    .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 28px; }
     .acc-card { border: 1px solid var(--line); display: flex; flex-direction: column; }
     .acc-card.acc-extra { display: none; }
     .acc-grid.acc-expanded .acc-card.acc-extra { display: flex; }
@@ -122,25 +85,11 @@
       .acc-grid { grid-template-columns: repeat(2, 1fr); }
       .instrument { grid-template-columns: 1fr 1fr; gap: 12px 12px; }
       .instrument-body { grid-column: 1 / -1; padding-left: 0; }
-      .pricing { justify-content: flex-start; flex-wrap: wrap; }
-      .stock-row { grid-template-columns: 64px 1fr; gap: 4px 12px; }
-      .stock-row img { width: 64px; height: 43px; }
-      .stock-row-price, .stock-row .opt { grid-column: 2; justify-self: start; text-align: left; }
-      .stock-notify { grid-template-columns: 1fr; gap: 8px 0; }
       .acc-card.acc-fifth { display: none; }
       .acc-grid.acc-expanded .acc-card.acc-fifth { display: flex; }
-      .choose-head { font-size: 26px; }
     }
 
-    .editorial-pull {
-      margin: 1.4em 0; padding-left: 1.25rem;
-      border-left: 1px solid var(--line);
-      font-size: 21px; font-style: italic; line-height: 1.5; color: var(--muted);
-    }
-    .sec.neos { border: none; border-bottom: 1px solid var(--line); padding: 0; }
-    .neos-title { margin: 0 0 16px; font-size: 21px; font-weight: 400; letter-spacing: -0.01em; }
-    .neos-body { padding: 56px 0 32px; }
-    .network { margin-top: 44px; }
+    .sec.neos { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
     .place-where {
       margin: 0 0 8px; font-size: 12px; line-height: 1.5;
       color: var(--muted);
@@ -156,7 +105,7 @@
       border: 1px solid var(--line); background: #fff; padding: 5px 9px;
       font-size: 11px; cursor: pointer;
     }
-    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .opt-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
     .show-all-btn {
       display: block; width: 100%; margin-top: 14px; padding: 10px;
       border: 1px solid var(--line); background: #fff; text-align: center;
@@ -165,21 +114,33 @@
     }
     .show-all-btn:hover { border-color: #aaa; color: var(--ink); }
     @media (max-width: 980px) { .artists-grid { grid-template-columns: 1fr; } }
-    .neos-body .tiles { margin-top: 28px; }
-    .q-block { margin: 64px auto 0; padding-top: 34px; border-top: 1px solid var(--line); max-width: 620px; }
-    .q-desc { margin: 0 0 18px; font-size: 15px; line-height: 1.7; color: var(--muted); }
-    .spec-cell.active { outline: 1px solid var(--ink); outline-offset: -1px; }
-    .spec-diagram-box {
-      grid-column: 1 / -1; width: 100%; margin-top: 24px; aspect-ratio: 2.8 / 1;
-      background: #f3f3f3; border: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: center;
+    .scales { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 460px); justify-content: center; gap: 12px 56px; margin: 64px 0 32px; }
+    .scales > div { display: flex; flex-direction: column; justify-content: space-between; }
+    .scales h3 { margin-bottom: 24px; text-align: left; }
+    .scales .entry { gap: 12px; align-items: center; }
+    .play { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+    .play:hover { border-color: #aaa; }
+    .play svg { width: 10px; height: 10px; }
+    .scales .entry .head { color: var(--muted); }
+    .scales .entry:hover .head, .scales .entry.current .head { color: var(--ink); }
+    .scales .entry.current .head { font-weight: 600; }
+    .diagram { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; overflow: visible; }
+    .diagram .outline { fill: none; stroke: #000; stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+    .diagram .mezo { fill: #fff; }
+    .diagram .mezo.extra { fill: none; }
+    .diagram .mezo.filled { fill: #e8e8e8; }
+    .diagram .mezo.extra.filled { fill: #cecece; }
+    .diagram .mezo.root { stroke: #f5c200; stroke-width: 2px; }
+    .diagram text { font-size: 26px; text-anchor: middle; }
+    .diagram .extra-txt { font-size: 24px; }
+    @media (max-width: 980px) {
+      .scales { grid-template-columns: 1fr; gap: 12px; }
+      .diagram { order: 1; margin-top: 20px; }
     }
-    .spec-diagram-note { max-width: 420px; padding: 0 24px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
-    .way { max-width: 620px; margin: 0 auto 72px; text-align: center; }
-    #places { margin-bottom: 26px; }
-    #artist-directory { margin-bottom: 0; }
-    #places-list { margin-bottom: 76px; }
-    .terms-box { max-width: 620px; }
+    .editorial + .tiles { margin-top: 36px; }
+    .terms, .q-block { max-width: 620px; margin-left: auto; margin-right: auto; }
+    .way { margin: 64px 0 28px; }
+    .title + .way { margin-top: 40px; }
   </style>
 </head>
 <body data-section="mutant">
@@ -190,85 +151,115 @@
 
     <header class="sec hero"><h1 class="hero-name" id="product-name"></h1></header>
 
-    <section class="sec editorial">
-      <p class="editorial-text">The Neotone Mutant is an electronic musical instrument with a hardwood body. It is both a percussion and a pitch instrument. Each of its twenty tonefields captures the pressure, location, and gesture of every touch. It grew out of rebuilding the acoustic handpan in another medium, and that study is what gives it the nuance of acoustic playing inside electronic music.</p>
-      <p class="editorial-pull">The feeling is extraordinary. Your musical instinct takes over from the first touch, and the skill you can develop has no limit.</p>
-      <p class="editorial-text">The software comes with hundreds of scales and lets you build your own. Every tonefield can be calibrated to the way you play, and you can extend the instrument over MIDI.</p>
+    <section class="sec">
+      <div class="editorial prose">
+        <p>The Neotone Mutant is an electronic instrument inspired by the acoustic handpan. Each is handmade of premium hardwood in our Budapest workshop.</p>
+        <p>Its responsiveness to touch feels surprisingly close to an acoustic instrument. Each scale is sampled from world class instruments, and a note&rsquo;s tone and harmonics shift with where and how you strike it. Pristine audio and hundreds of scales, including your own, make it perfect for the stage. Its MIDI mapping lets it control any synth or software, and electronic musicians increasingly make it the center of their studio. It sounds good from the first touch, so beginners can make music on it from day one.</p>
+      </div>
     </section>
 
-    <section class="sec specs-strip">
-      <div class="spec-cell" onclick="specFocus(this, 'Material')">
-        <span class="label">Material</span>
-        <span class="spec-value">Hardwood body in ash, oak, mahogany, cherry, or walnut.</span>
+    <section class="sec">
+      <h2 class="title">Craftsmanship</h2>
+      <div class="media"><span class="caption">Inside the instrument</span></div>
+      <div class="specs-strip">
+        <div class="spec-cell">
+          <span class="label">Material</span>
+          <span class="spec-value">Hardwood body in ash, oak, mahogany, cherry, or walnut.</span>
+        </div>
+        <div class="spec-cell">
+          <span class="label">Sound</span>
+          <span class="spec-value">Over 1200 unique samples in a single scale.</span>
+        </div>
+        <div class="spec-cell">
+          <span class="label">Control</span>
+          <span class="spec-value">20 tonefields sensing pressure, location, and gesture. Fully assignable.</span>
+        </div>
+        <div class="spec-cell">
+          <span class="label">Scales</span>
+          <span class="spec-value">Hundreds curated. Design your own. Adjustable harmonics and crosstalk.</span>
+        </div>
+        <div class="spec-cell">
+          <span class="label">Lead time</span>
+          <span class="spec-value">~60 days, or from stock when available.</span>
+        </div>
       </div>
-      <div class="spec-cell" onclick="specFocus(this, 'Sound')">
-        <span class="label">Sound</span>
-        <span class="spec-value">Over 1200 unique samples in a single scale.</span>
+      <div class="editorial prose">
+        <p>[The hardwood body and the six woods. The sensors under each tonefield. The electronics, battery and connections. The workshop in Budapest and the people who build each one.]</p>
       </div>
-      <div class="spec-cell" onclick="specFocus(this, 'Control')">
-        <span class="label">Control</span>
-        <span class="spec-value">20 tonefields sensing pressure, location, and gesture. Fully assignable.</span>
-      </div>
-      <div class="spec-cell" onclick="specFocus(this, 'Scales')">
-        <span class="label">Scales</span>
-        <span class="spec-value">Hundreds curated. Design your own. Adjustable harmonics and crosstalk.</span>
-      </div>
-      <div class="spec-cell" onclick="specFocus(this, 'Lead time')">
-        <span class="label">Lead time</span>
-        <span class="spec-value">~60 days, or from stock when available.</span>
-      </div>
-      <div class="spec-diagram-box"><span class="spec-diagram-note" id="spec-diagram-caption"></span></div>
+      <div class="tiles row-2" id="workshop-tiles"></div>
     </section>
 
     <section class="sec neos">
-      <div class="neos-body">
-        <span class="label">Software</span>
-        <h2 class="neos-title">neOS</h2>
-        <p class="neos-text">Included with every Neotone Mutant. This is where you set the instrument&rsquo;s sound and touch, build scales and share them, and connect over MIDI. It updates over your wireless network, and continues to receive new features after it leaves the workshop.</p>
-        <div class="tiles row-3" id="neos-tiles"></div>
+      <h2 class="title">neOS</h2>
+      <div class="editorial prose">
+        <p>Included with every Neotone Mutant. This is where you set the instrument&rsquo;s sound and touch, build scales and share them, and connect over MIDI. It updates over your wireless network, and continues to receive new features after it leaves the workshop.</p>
+      </div>
+      <div class="tiles row-3" id="neos-tiles"></div>
+      <div class="scales">
+        <div>
+          <h3 class="head">From the Scale Gallery</h3>
+          <div class="contents" id="scale-list"></div>
+        </div>
+        <svg class="diagram" viewBox="0 0 1008 1008" role="img" aria-label="Tonefield layout">
+          <g transform="scale(6.7)">
+            <circle class="outline" cx="75.35" cy="75.37" r="75"/>
+            <path id="mezo_9" class="mezo outline" d="M75.35,40.51c3.51,0,7-1.35,9.81-3.79s5.01-6.11,5.99-10.13.78-8.53-.59-12.45-3.77-7.13-6.81-9.24-6.58-3.01-10.06-2.6-6.86,2.18-9.45,4.95-4.5,6.81-5.09,10.99.05,8.55,1.78,12.26,4.4,6.57,7.62,8.28c2.13,1.13,4.47,1.73,6.81,1.73Z"/>
+            <path id="mezo_7" class="mezo outline" d="M97.75,48.66c2.69,2.25,6.23,3.46,9.95,3.4s7.76-1.46,11.09-3.91,6.08-6.03,7.55-9.91,1.7-7.88.72-11.46-3.11-6.53-6.03-8.45-6.66-2.74-10.42-2.28-7.82,2.32-10.97,5.15-5.46,6.58-6.52,10.53-.85,7.86.51,11.24c.9,2.24,2.32,4.2,4.11,5.7Z"/>
+            <path id="mezo_5" class="mezo outline" d="M109.67,69.3c.61,3.45,2.55,6.66,5.44,9s6.89,3.87,11.01,4.14,8.53-.71,12.16-2.74,6.36-4.95,7.92-8.31,1.82-7,.81-10.35-3.34-6.38-6.52-8.45-7.48-3.25-11.71-3.11-8.41,1.53-11.76,3.88-5.71,5.48-6.83,8.94c-.75,2.29-.92,4.7-.52,7.01Z"/>
+            <path id="mezo_2" class="mezo outline" d="M63.44,108.1c-3.29-1.2-7.04-1.12-10.52.21s-6.8,4.03-9.09,7.47-3.65,7.75-3.71,11.9,1.1,7.98,3.24,11.01,5.16,5.08,8.56,5.88,7.19.3,10.57-1.42,6.56-4.86,8.55-8.59,2.88-8.05,2.52-12.13-1.89-7.68-4.32-10.39c-1.61-1.79-3.61-3.15-5.81-3.95Z"/>
+            <path id="mezo_1" class="mezo outline" d="M87.27,108.1c-3.29,1.2-6.12,3.66-7.92,6.92s-2.62,7.46-2.16,11.56,2.18,8.28,4.81,11.5,5.98,5.41,9.56,6.35,7.21.57,10.34-1,5.7-4.39,7.19-7.88,1.9-7.94,1.03-12.07-2.97-8.02-5.86-10.91-6.38-4.67-9.99-5.18c-2.39-.34-4.79-.09-6.99.71Z"/>
+            <path id="mezo_3" class="mezo outline" d="M105.53,92.78c-1.75,3.04-2.33,6.74-1.62,10.39s2.79,7.39,5.78,10.25,7,4.94,11.08,5.72,8.06.3,11.41-1.28,5.89-4.2,7.28-7.41,1.55-7.03.44-10.66c-1.15-3.76-3.64-7.3-6.97-9.91s-7.43-4.23-11.5-4.59-7.89.53-10.98,2.45c-2.05,1.28-3.73,3.01-4.9,5.04Z"/>
+            <path id="mezo_4" class="mezo outline" d="M45.18,92.78c-1.75-3.04-4.67-5.39-8.19-6.6s-7.8-1.28-11.76-.12-7.78,3.59-10.49,6.73-4.29,6.83-4.6,10.52.69,7.2,2.78,10.01,5.32,4.85,9.01,5.71,8.15.5,12.07-1.08,7.38-4.32,9.73-7.67,3.49-7.1,3.36-10.73c-.08-2.41-.74-4.73-1.91-6.76Z"/>
+            <path id="mezo_6" class="mezo outline" d="M41.04,69.3c.61-3.45-.12-7.13-2.03-10.32s-5.15-5.99-8.93-7.65-8.26-2.25-12.36-1.58-7.67,2.47-10.28,5.1-4.1,5.96-4.3,9.45.95,7.14,3.23,10.17,5.92,5.62,9.94,6.93,8.43,1.44,12.38.38,7.24-3.19,9.48-6.06c1.49-1.9,2.48-4.1,2.88-6.41Z"/>
+            <path id="mezo_8" class="mezo outline" d="M52.95,48.66c2.69-2.25,4.49-5.54,5.08-9.21s-.09-7.9-1.92-11.6-4.88-7.04-8.45-9.16-7.47-3.04-11.16-2.7-6.97,1.93-9.37,4.48-3.86,6.08-4.06,9.87.93,8.11,3.16,11.69,5.53,6.52,9.24,8.25,7.6,2.2,11.16,1.45c2.36-.5,4.53-1.55,6.33-3.06Z"/>
+            <path id="mezo_19" class="mezo extra outline" d="M62.64,33.44c5.72,8.19,16.05,9.42,23.07,2.74.86-.82,1.65-1.74,2.35-2.74M88.07,33.44c-3.24-8.27-11.56-11.89-18.58-8.07-3.02,1.64-5.45,4.51-6.85,8.07"/>
+            <path id="mezo_17" class="mezo extra outline" d="M112.03,51.42c2.84-8.42-1.21-16.53-9.04-18.12-3.37-.68-7.07-.05-10.43,1.78M92.56,35.08c-.88,9.95,6.24,17.53,15.91,16.93,1.19-.07,2.38-.27,3.56-.59"/>
+            <path id="mezo_15" class="mezo extra outline" d="M114.42,55.56c-7.07,7.06-6.49,17.44,1.31,23.2.96.71,2,1.32,3.11,1.84M118.84,80.6c7.59-4.63,9.7-13.45,4.72-19.7-2.14-2.69-5.38-4.59-9.14-5.34"/>
+            <path id="mezo_13" class="mezo extra outline" d="M105.3,107.32c8.79,1.33,16.07-4.06,16.28-12.05.09-3.44-1.18-6.97-3.57-9.97M118.01,85.3c-9.95.86-16.18,9.19-13.91,18.61.28,1.16.68,2.3,1.2,3.41"/>
+            <path id="mezo_11" class="mezo extra outline" d="M77.74,119.09c5.87,6.67,14.93,7.22,20.22,1.23,2.28-2.58,3.58-6.1,3.67-9.93M101.63,110.39c-8.18-5.74-18.31-3.36-22.62,5.32-.53,1.06-.95,2.2-1.27,3.38"/>
+            <path id="mezo_12" class="mezo extra outline" d="M72.97,119.09c-2.58-9.65-11.86-14.34-20.74-10.47-1.09.47-2.14,1.07-3.15,1.77M49.07,110.39c.21,8.88,6.79,15.12,14.7,13.94,3.4-.51,6.66-2.37,9.19-5.24"/>
+            <path id="mezo_14" class="mezo extra outline" d="M32.7,85.3c-5.55,6.94-4.52,15.95,2.3,20.12,2.94,1.8,6.63,2.47,10.41,1.89M45.41,107.32c4.23-9.05.13-18.61-9.16-21.35-1.14-.34-2.33-.56-3.55-.66"/>
+            <path id="mezo_16" class="mezo extra outline" d="M31.87,80.6c9.06-4.21,12.06-14.17,6.71-22.25-.66-.99-1.42-1.93-2.29-2.79M36.29,55.56c-8.71,1.75-13.71,9.32-11.17,16.89,1.09,3.26,3.49,6.15,6.76,8.14"/>
+            <path id="mezo_18" class="mezo extra outline" d="M38.68,51.42c9.65,2.6,18.35-3.1,19.44-12.73.13-1.18.15-2.39.04-3.61M58.15,35.08c-7.8-4.26-16.49-1.68-19.42,5.76-1.26,3.2-1.28,6.96-.06,10.58"/>
+            <ellipse id="mezo_0" class="mezo outline root" cx="75.35" cy="75.35" rx="26.5" ry="23"/>
+          </g>
+          <text id="txt_0" class="mezo-txt" x="505.268" y="512"></text>
+          <text id="txt_1" class="mezo-txt" x="638.268" y="879.774"></text>
+          <text id="txt_2" class="mezo-txt" x="371.269" y="879.774"></text>
+          <text id="txt_3" class="mezo-txt" x="844.268" y="706.774"></text>
+          <text id="txt_4" class="mezo-txt" x="165.268" y="706.774"></text>
+          <text id="txt_5" class="mezo-txt" x="890.268" y="451.774"></text>
+          <text id="txt_6" class="mezo-txt" x="120.268" y="451.774"></text>
+          <text id="txt_7" class="mezo-txt" x="758.269" y="217.774"></text>
+          <text id="txt_8" class="mezo-txt" x="251.269" y="217.774"></text>
+          <text id="txt_9" class="mezo-txt" x="505.268" y="133.774"></text>
+          <text id="txt_11" class="extra-txt" x="608.268" y="797.774"></text>
+          <text id="txt_12" class="extra-txt" x="402.269" y="797.774"></text>
+          <text id="txt_13" class="extra-txt" x="766.268" y="663.774"></text>
+          <text id="txt_14" class="extra-txt" x="242.268" y="663.774"></text>
+          <text id="txt_15" class="extra-txt" x="800.269" y="461.774"></text>
+          <text id="txt_16" class="extra-txt" x="211.268" y="461.774"></text>
+          <text id="txt_17" class="extra-txt" x="700.268" y="281.774"></text>
+          <text id="txt_18" class="extra-txt" x="311.269" y="281.774"></text>
+          <text id="txt_19" class="extra-txt" x="504.268" y="215.774"></text>
+        </svg>
+        <p class="caption">And over 600 more in neOS.</p>
       </div>
     </section>
 
     <section class="sec" id="selection">
-      <h2 class="choose-head">Choose your instrument</h2>
-
-      <p class="pricing">
-        <span id="vat-note">Prices include 27% VAT for</span>
-        <select id="vat-country" onchange="changeVATCountry(this.value)"></select><span id="vat-tail">.</span>
-      </p>
-
-      <h3 class="subhead">Built to order</h3>
+      <h2 class="title">Choose your instrument</h2>
       <div class="instruments" id="woods"></div>
 
-      <div class="stock-block" id="from-stock">
-        <h3 class="subhead">From stock</h3>
-        <p class="stock-line">Occasionally we have finished instruments ready to ship.</p>
-
-        <div id="stock-available">
-          <div class="stock-list" id="stock-list"></div>
-          <button class="show-all-btn" id="stock-more" onclick="toggleStock(this)"></button>
-        </div>
-        <p class="stock-empty-head" id="stock-empty-state" hidden>No stock instruments available at this time.</p>
-
-        <div class="stock-notify" id="stock-notify">
-          <p class="notify-desc">Get an email when a stock instrument is listed.</p>
-          <form class="field" onsubmit="fieldConfirm(event, 'Stock notification sign-up.')">
-            <input type="email" placeholder="Email address" required />
-            <button type="submit">Notify me</button>
-            <span class="subscribe-confirm">You're on the list</span>
-          </form>
-        </div>
-      </div>
-
       <div class="acc-section">
-        <h3 class="subhead">Accessories</h3>
+        <h3 class="head">Accessories</h3>
         <div class="acc-grid" id="acc-grid"></div>
         <button class="show-all-btn" onclick="toggleAccessories(this)">Show all accessories &darr;</button>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="head">What happens next</h2>
+      <h2 class="title">What happens next</h2>
       <div class="steps-strip">
         <div class="step-cell">
           <span class="step-number">1</span>
@@ -291,13 +282,13 @@
           <p class="step-desc">You will receive a tracking number once your instrument ships, as well as support for customs and other logistics.</p>
         </div>
       </div>
-      <div class="terms terms-box">
-        <p class="terms-q">Can I change my mind?</p>
-        <p class="terms-a">Yes, at any point. Before your instrument is built, during production, or within two weeks after delivery. Cancel or return for a full refund, no explanation required.</p>
+      <div class="terms">
+        <h3 class="head">Can I change my mind?</h3>
+        <p class="subtext">Yes, at any point. Before your instrument is built, during production, or within two weeks after delivery. Cancel or return for a full refund, no explanation required.</p>
       </div>
       <div class="q-block">
-        <h3 class="subhead">Questions</h3>
-        <p class="q-desc">Anything this page has not covered, reach out and someone from the workshop will reply.</p>
+        <h3 class="head">Questions</h3>
+        <p class="subtext">Anything this page has not covered, reach out and someone from the workshop will reply.</p>
         <input class="q-field" placeholder="Your name" />
         <input class="q-field" placeholder="Email" />
         <textarea class="q-field" rows="3" placeholder="Your question or message"></textarea>
@@ -306,26 +297,16 @@
     </section>
 
     <section class="sec" id="play-one">
-      <h2 class="head">Play one first</h2>
-      <p class="sec-line">If you&rsquo;d like to try a Neotone, there are three ways.</p>
-      <div class="way">
-        <span class="step-number">1</span>
-        <h3 class="subhead">Visit our Budapest workshop</h3>
-        <p class="way-text">Tour the production process and play our collection of stock instruments. Sessions are by appointment, write us to arrange a time.</p>
-        <a class="path-cta" onclick="alert('Opens an email to the workshop.')">Write to us &rarr;</a>
-        <div class="tile-single" id="workshop-tile"></div>
-      </div>
+      <h2 class="title">Play one first</h2>
       <div class="way" id="places">
-        <span class="step-number">2</span>
-        <h3 class="subhead">Visit a partner location</h3>
-        <p class="way-text">Studios, schools and showrooms that keep an instrument and offer in-person sessions. Contact the location to arrange a time.</p>
+        <h3 class="head">Visit a location</h3>
+        <p class="subtext">Studios, schools and showrooms that keep an instrument and offer in-person sessions. Contact the location to arrange a time.</p>
       </div>
       <div class="artists-grid" id="places-list"></div>
 
       <div class="way" id="artist-directory">
-        <span class="step-number">3</span>
-        <h3 class="subhead">Reach out to a Neotone artist</h3>
-        <p class="way-text">Neotone artists can speak with you about the instrument in your native language and answer questions. Artists can also provide a code that takes five percent off your purchase.</p>
+        <h3 class="head">Reach out to a Neotone artist</h3>
+        <p class="subtext">Neotone artists can speak with you about the instrument in your native language and answer questions. Artists can also provide a code that takes five percent off your purchase.</p>
       </div>
       <div class="network">
         <div class="opt-row" id="artist-filters"></div>
@@ -335,8 +316,8 @@
     </section>
 
     <section class="sec">
-      <p class="sec-line">The Neotone grew out of the craft and culture of the handpan. That&nbsp;exploration continues in the Library.</p>
-      <div class="tiles row-3" id="library-tiles"></div>
+      <h2 class="head">More from Neotone</h2>
+      <div class="tiles row-3" id="more-tiles"></div>
       <p class="more"><a class="link" href="index.html">More &rarr;</a></p>
     </section>
 
@@ -350,20 +331,39 @@
   <script>
     document.title = PRODUCT.name + ' · Neotone';
     document.getElementById('product-name').textContent = PRODUCT.name;
-    document.getElementById('neos-tiles').innerHTML = tilesFor(['scales-menu', 'midi-and-control', 'gesture-and-neomidi']);
-    document.getElementById('workshop-tile').innerHTML = tilesFor(['the-workshop']);
-    document.getElementById('library-tiles').innerHTML = tilesFor(['transformation-alchemy-mystery', 'artist-plays-scale', 'neotone-foundations']);
+    var SHOWN = ['the-workshop', 'about', 'scales-menu', 'midi-and-control', 'gesture-and-neomidi'];
+    document.getElementById('workshop-tiles').innerHTML = tilesFor(SHOWN.slice(0, 2));
+    document.getElementById('neos-tiles').innerHTML = tilesFor(SHOWN.slice(2));
+    document.getElementById('more-tiles').innerHTML = ITEMS.filter(function(i) { return SHOWN.indexOf(i.id) < 0; }).slice(0, 6).map(itemTile).join('');
 
-    var STOCK = [
-      { serial: "Serial No. 821", wood: "Walnut",   img: "walnut",   price: 3800, bstock: false, note: "Played in workshop sessions. No cosmetic marks. Full warranty." },
-      { serial: "Serial No. 873", wood: "Cherry",   img: "cherry",   price: 3980, bstock: false, note: "Studio instrument. Light playing wear on upper rim. Full warranty." },
-      { serial: "Serial No. 907", wood: "Oak",      img: "oak",      price: 3100, bstock: true,  note: "Minor cosmetic marking on lower body. Fully functional. Same warranty applies." },
-      { serial: "Serial No. 912", wood: "Mahogany", img: "mahagony", price: 3800, bstock: false, note: "Returned within the two weeks, unplayed. Full warranty." },
-      { serial: "Serial No. 934", wood: "Mahogany", img: "mahagony", price: 3850, bstock: false, note: "Demonstration instrument from a partner location. Full warranty." },
-      { serial: "Serial No. 941", wood: "Walnut",   img: "walnut",   price: 3600, bstock: true,  note: "Small finish blemish on the underside. Fully functional. Same warranty applies." },
-      { serial: "Serial No. 955", wood: "Cherry",   img: "cherry",   price: 3960, bstock: false, note: "Played at one festival. No cosmetic marks. Full warranty." }
+    var SCALES = [
+      ['A Mystic Phrygian Mutant 19', 'A2 C4 A3 E4 D4 A4 G4 C5 D5 E5 - D3 C3 B3 E3 F4 G3 B♭4 B♭3 B4'],
+      ['C Aegean', 'C3 E3 G3 B3 C4 E4 F♯4 G4 B4 E5'],
+      ['C# Pygmy', 'C♯3 F♯3 G♯3 A3 C♯4 E4 F♯4 G♯4 A4 C♯5'],
+      ['D Bayati 15 (12:11 just)', 'D3 E3 F3 G3 A3 B♭3 C4 D4 E4 F4 - - - - - G4 A4 B♭4 C5 D5'],
+      ['D Kurd', 'D3 A3 B♭3 C4 D4 E4 F4 G4 A4 C5'],
+      ['E Amara', 'E3 B3 D4 E4 F♯4 G4 A4 B4 D5 E5'],
+      ['F Aeolian Mutant 19', 'F2 F3 A♭3 B♭3 C4 D♭4 E♭4 F4 G4 A♭4 - B♭2 C3 D♭3 E♭3 G3 B♭4 C5 D♭5 E♭5'],
+      ['G Romanian Hijaz', 'G3 C4 D4 E♭4 F♯4 G4 A4 B♭4 C5 D5']
     ];
-    var STOCK_SHOWN = 3;
+    function showScale(n) {
+      var notes = SCALES[n][1].split(' ');
+      for (var i = 0; i < 20; i++) {
+        var field = document.getElementById('mezo_' + i);
+        if (!field) continue;
+        var note = notes[i] && notes[i] !== '-' ? notes[i] : '';
+        field.classList.toggle('filled', note !== '');
+        document.getElementById('txt_' + i).textContent = note;
+      }
+      document.querySelectorAll('#scale-list .entry').forEach(function(a, i) { a.classList.toggle('current', i === n); });
+    }
+    document.getElementById('scale-list').innerHTML = SCALES.map(function(sc, i) {
+      return '<div class="entry">' +
+        '<button class="play" aria-label="Play ' + sc[0] + '" onclick="showScale(' + i + ')"><svg viewBox="0 0 10 10"><path d="M2.5 1.5 8.5 5l-6 3.5z"/></svg></button>' +
+        '<a class="head" href="#" onclick="showScale(' + i + '); return false;">' + sc[0] + '</a>' +
+      '</div>';
+    }).join('');
+    showScale(0);
 
     function renderAccessories() {
       ['acc-grid'].forEach(function(gridId) {
@@ -399,8 +399,7 @@
           } else {
             const pr = document.createElement('p');
             pr.className = 'acc-price';
-            pr.setAttribute('data-raw', a.price);
-            pr.textContent = 'EUR ' + a.price;
+            pr.textContent = selPrice(a.price);
             body.appendChild(pr);
 
             const btn = document.createElement('button');
@@ -416,74 +415,24 @@
       });
     }
 
-    function updatePrices() {
-      document.querySelectorAll('[data-raw]').forEach(function(el) {
-        el.textContent = selPrice(parseFloat(el.getAttribute('data-raw')));
-      });
-      var rate = VAT_RATES[selCountry()];
-      document.getElementById('vat-note').textContent = rate === null ? 'No VAT for' : 'Prices include ' + Math.round(rate * 100) + '% VAT for';
-      document.getElementById('vat-tail').textContent = rate === null ? '. Import duties may apply.' : '.';
-    }
-    function changeVATCountry(val) {
-      setSelCountry(val);
-      document.getElementById('vat-country').value = val;
-      updatePrices();
-      renderSelection();
-    }
-
-    function stockItem(item) {
-      return { name: PRODUCT.name, detail: 'From stock \u00b7 ' + item.serial + ' \u00b7 ' + item.wood,
-        rawBase: item.price, discountEligible: !item.bstock };
+    function woodPhoto(w, n, alt) {
+      var img = '<img src="../../media/finish/neotone-' + w.img + '-0' + n + '.' + (w.ext || 'png') + '" alt="' + alt + '" />';
+      return w.uncropped ? '<div class="uncropped">' + img + '</div>' : img;
     }
 
     function renderWoods() {
       document.getElementById('woods').innerHTML = WOODS.map(function(w, i) {
         var alt = PRODUCT.name + ' in ' + w.name.toLowerCase();
         return '<div class="instrument">' +
-          '<img src="../../media/finish/neotone-' + w.img + '-01.png" alt="' + alt + '" />' +
-          '<img src="../../media/finish/neotone-' + w.img + '-02.png" alt="' + alt + ', underside" />' +
+          woodPhoto(w, 1, alt) + woodPhoto(w, 2, alt + ', underside') +
           '<div class="instrument-body">' +
             '<p class="instrument-name">' + PRODUCT.name + ' &middot; <span class="wood-name">' + w.name + '</span></p>' +
             '<p class="wood-note">' + w.note + '</p>' +
-            '<p class="instrument-price" data-raw="' + w.price + '"></p>' +
+            '<p class="instrument-price">' + selPrice(w.price) + ' <span class="price-note">' + PRICE_NOTE + '</span></p>' +
+            '<p class="instrument-status' + (w.stock ? ' in-stock' : '') + '">' + woodStatus(w).join(', ') + '</p>' +
             '<button class="opt" onclick="addToSelection(woodItem(WOODS[' + i + ']))">Add to Selection</button>' +
           '</div></div>';
       }).join('');
-    }
-
-    function renderStock() {
-      var list = document.getElementById('stock-list');
-      list.innerHTML = '';
-      STOCK.forEach(function(item, i) {
-        var row = document.createElement('div');
-        row.className = 'stock-row' + (i >= STOCK_SHOWN ? ' stock-extra' : '');
-        var img = document.createElement('img');
-        img.src = '../../media/finish/neotone-' + item.img + '-01.png'; img.alt = item.serial;
-        row.appendChild(img);
-        var body = document.createElement('span'); body.className = 'stock-row-body';
-        var serial = document.createElement('span'); serial.className = 'stock-row-serial'; serial.textContent = item.serial;
-        if (item.bstock) { var badge = document.createElement('span'); badge.className = 'bstock-badge'; badge.textContent = 'B-stock'; serial.appendChild(badge); }
-        var wood = document.createElement('span'); wood.className = 'stock-row-wood'; wood.textContent = item.wood;
-        var note = document.createElement('span'); note.className = 'stock-row-note'; note.textContent = item.note;
-        body.appendChild(serial); body.appendChild(wood); body.appendChild(note);
-        row.appendChild(body);
-        var price = document.createElement('span'); price.className = 'stock-row-price';
-        price.setAttribute('data-raw', item.price);
-        row.appendChild(price);
-        var btn = document.createElement('button'); btn.className = 'opt'; btn.textContent = 'Add to Selection';
-        btn.addEventListener('click', function() { addToSelection(stockItem(item)); });
-        row.appendChild(btn);
-        list.appendChild(row);
-      });
-      document.getElementById('stock-available').hidden = !STOCK.length;
-      document.getElementById('stock-empty-state').hidden = STOCK.length > 0;
-      var more = document.getElementById('stock-more');
-      more.style.display = STOCK.length > STOCK_SHOWN ? '' : 'none';
-      more.innerHTML = 'Show all stock (' + STOCK.length + ') &darr;';
-    }
-    function toggleStock(btn) {
-      var expanded = document.getElementById('stock-list').classList.toggle('stock-expanded');
-      btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all stock (' + STOCK.length + ') &darr;';
     }
 
     function toggleAccessories(btn) {
@@ -492,15 +441,12 @@
       btn.innerHTML = expanded ? 'Show fewer &uarr;' : 'Show all accessories &darr;';
     }
 
-    document.getElementById('vat-country').innerHTML = Object.keys(VAT_NAMES).map(function(c) {
-      return '<option value="' + c + '">' + VAT_NAMES[c] + '</option>';
-    }).join('');
     renderWoods();
     renderAccessories();
-    renderStock();
-    changeVATCountry(selCountry());
 
     const PLACES = [
+      { name: 'Neotone workshop', where: 'Budapest', country: 'Hungary',
+        desc: 'Tour the production process and play our collection of stock instruments. Sessions are by appointment, write us to arrange a time.' },
       { name: 'Handpan Studio Amsterdam', where: 'T.T. Neveritaweg 57, Amsterdam', country: 'Netherlands',
         desc: 'Showroom, beginner workshops and private lessons. Founded by Joris Cohen and Deniz Kavafoglu, who met playing on the Museumplein.',
         url: 'https://handpanstudio.com' },
@@ -594,8 +540,9 @@
             '<p class="artist-name">' + p.name + '</p>' +
             (p.where ? '<p class="place-where">' + p.where + '</p>' : '') +
             '<p class="artist-desc">' + p.desc + '</p>' +
-            '<div class="artist-links"><a class="artist-link-btn" href="' + p.url +
-              '" target="_blank" rel="noopener">Website</a></div>' +
+            '<div class="artist-links">' + (p.url
+              ? '<a class="artist-link-btn" href="' + p.url + '" target="_blank" rel="noopener">Website</a>'
+              : '<a class="artist-link-btn" onclick="alert(\'Opens an email to the workshop.\')">Write to us</a>') + '</div>' +
           '</div>' +
         '</div>').join('');
     }
@@ -644,20 +591,6 @@
     renderPlaces();
     renderArtists();
     filterArtists("all", document.querySelector("#artist-filters .opt"));
-
-    const SPEC_NOTES = {
-      'Material':  '3.7 kg in walnut, 4.2 kg in ash. 47 cm across, 16 cm tall.',
-      'Sound':     'Up to 1,240 samples in a scale, and every strike mixes several by where and how hard it lands. Stereo line out and headphones. Eight hours on a battery, four to charge.',
-      'Control':   'Position to within a centimetre, force to within a gram, about five milliseconds from strike to sound. The wooden body senses too: eighteen areas, and six MIDI control surfaces. MIDI in and out on DIN and USB, and a pedal input.',
-      'Scales':    'Hundreds in the gallery, from players and from acoustic makers. Build your own, and choose the recording each note is played from.',
-      'Lead time': 'Built to order in about sixty days. Stock instruments ship now.'
-    };
-    function specFocus(cell, label) {
-      document.querySelectorAll(".spec-cell").forEach(function(c){ c.classList.remove("active"); });
-      cell.classList.add("active");
-      document.getElementById("spec-diagram-caption").textContent = label + ": " + (SPEC_NOTES[label] || "");
-    }
-
   </script>
 </body>
 </html>

@@ -11,6 +11,7 @@ button, input, select, textarea { font-family: inherit; }
 .title { font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
 .head { font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; }
 .head a:hover { color: var(--muted); }
+.head-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; }
 .caption { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
 
@@ -60,8 +61,6 @@ nav { position: sticky; top: 0; z-index: 10; background: #fff; }
 .row-3 { grid-template-columns: repeat(3, 1fr); }
 .row-2 .tile { aspect-ratio: 3 / 2; }
 .row-3 .tile { aspect-ratio: 1; }
-.tile-single { max-width: 420px; margin: 24px auto 0; text-align: left; }
-.tile-single .tile { aspect-ratio: 16 / 9; }
 .hero {
   display: flex; align-items: center; justify-content: center;
   aspect-ratio: 21 / 9; background: #f2f2f2;
@@ -150,6 +149,7 @@ a.hero:hover { background: #ececec; }
 .sel-footer { padding: 16px; border-top: 1px solid var(--line); }
 .sel-footer .field { margin-bottom: 10px; }
 .sel-total { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 12px 0; }
+.price-note { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
 .sel-footer .sel-total { padding-top: 0; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
 .block .sel-total { padding-bottom: 0; margin-top: 4px; border-top: 1px solid var(--line); }
 

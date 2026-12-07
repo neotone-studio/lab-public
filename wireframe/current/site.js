@@ -1,14 +1,12 @@
 "use strict";
 
-const VAT_RATES = { HU: 0.27, DE: 0.19, FR: 0.20, US: null };
-const VAT_NAMES = { HU: "Hungary", DE: "Germany", FR: "France", US: "United States" };
-
 const WOODS = [
-  { name: 'Ash',      img: 'ash',      price: 3150, note: 'Medium weight, open straight grain' },
-  { name: 'Oak',      img: 'oak',      price: 3150, note: 'Heaviest, bold straight grain' },
-  { name: 'Mahogany', img: 'mahagony', price: 3240, note: 'Medium weight, fine even grain' },
-  { name: 'Cherry',   img: 'cherry',   price: 3240, note: 'Lightest, fine grain, darkens with age' },
-  { name: 'Walnut',   img: 'walnut',   price: 3340, note: 'Medium weight, dark flowing grain' }
+  { name: 'Ash',      img: 'ash',      price: 3790, note: 'Ash is pale cream to light tan, with long, straight grain you can feel under your fingertips. It is one of the heavier woods and mellows to a soft gold.' },
+  { name: 'Oak',      img: 'oak',      price: 3790, stock: true, note: 'Oak is light to medium brown, with bold grain and a natural texture. It is dense and heavy and deepens to a warm amber.' },
+  { name: 'Mahogany', img: 'mahagony', price: 3890, note: 'Mahogany is reddish brown, with a ribbon stripe that shifts as light moves across it. It is mid-weight and darkens slowly with age.' },
+  { name: 'Cherry',   img: 'cherry',   price: 3890, stock: true, note: 'Cherry is a light pinkish brown, with fine, even grain and a satin surface. It is light in the hands and darkens within months to a deep reddish gold.' },
+  { name: 'Black Walnut', img: 'walnut', price: 3990, stock: true, note: 'Black Walnut is chocolate brown, with mostly straight grain and a silky surface. It is lighter than oak and ash and warms in color over the years.' },
+  { name: 'Solar Walnut', img: 'solar-walnut', ext: 'jpg', uncropped: true, price: 3990, note: 'Solar Walnut keeps pale sapwood beside dark heartwood, in bands of cream and chocolate. It has the weight and feel of Black Walnut, and its contrast softens with age.' }
 ];
 
 const ACCESSORIES = [
@@ -23,7 +21,8 @@ const ACCESSORIES = [
   { name: 'Neotone Carry Bag',       desc: 'Lightweight canvas bag for everyday transport', price: 28, vis: 'acc-extra' }
 ];
 
-const PRODUCT = { name: 'Neotone Mutant', short: 'Mutant', href: 'one.html' };
+const PRODUCT = { name: 'Neotone Mutant', short: 'Mutant', href: 'mutant.html' };
+const PRICE_NOTE = '(includes VAT and shipping)';
 
 const KINDS = [
   ['tonefield', 'Tonefield'],
@@ -76,7 +75,7 @@ const FOOTER = `
   </div>`;
 
 const CODA = `
-  <p>Updates from the workshop</p>
+  <p>Receive updates from the workshop</p>
   <form class="field" onsubmit="handleSubscribe(event)">
     <input type="email" placeholder="Your email" required />
     <button type="submit" aria-label="Subscribe">&rarr;</button>
@@ -92,7 +91,7 @@ const PANEL = `
     <div class="sel-body" id="sel-body"></div>
     <div class="sel-footer">
       <div class="sel-total" id="sel-total" style="display: none;">
-        <span>Total</span><span id="sel-total-amount"></span>
+        <span>Total <span class="price-note"></span></span><span id="sel-total-amount"></span>
       </div>
       <div id="sel-save-section" style="display: none;">
         <p class="caption">Save this selection</p>
@@ -106,15 +105,8 @@ const PANEL = `
     </div>
   </div>`;
 
-function selCountry() {
-  try { return localStorage.getItem('neotone_country') || 'HU'; } catch (e) { return 'HU'; }
-}
-function setSelCountry(country) {
-  try { localStorage.setItem('neotone_country', country); } catch (e) {}
-}
 function selPrice(base) {
-  const rate = VAT_RATES[selCountry()];
-  return 'EUR ' + (rate ? Math.round(base * (1 + rate)) : base).toLocaleString('en-US');
+  return 'EUR ' + base.toLocaleString('en-US');
 }
 function itemPrice(item) {
   if (!item.rawBase) return item.price;
@@ -140,14 +132,19 @@ function selItemHtml(item) {
   '</div>';
 }
 
+const SEL_KEY = 'neotone_sel_2';
+
 function getSelItems() {
-  try { return JSON.parse(localStorage.getItem('neotone_sel') || '[]'); } catch (e) { return []; }
+  try { return JSON.parse(localStorage.getItem(SEL_KEY) || '[]'); } catch (e) { return []; }
 }
 function saveSelItems(items) {
-  try { localStorage.setItem('neotone_sel', JSON.stringify(items)); } catch (e) {}
+  try { localStorage.setItem(SEL_KEY, JSON.stringify(items)); } catch (e) {}
+}
+function woodStatus(w) {
+  return w.stock ? ['In stock', 'ships right away'] : ['Built to order', 'about sixty days'];
 }
 function woodItem(w) {
-  return { name: PRODUCT.name, detail: 'Built to order · ' + w.name, rawBase: w.price, discountEligible: true };
+  return { name: PRODUCT.name, detail: woodStatus(w)[0] + ' · ' + w.name, rawBase: w.price, discountEligible: true };
 }
 function accessoryItem(a) {
   return { name: a.name, detail: a.desc, rawBase: a.price, discountEligible: false };
@@ -166,8 +163,8 @@ function removeFromSelection(id) {
 
 function seedSelection() {
   try {
-    if (localStorage.getItem('neotone_sel_seeded')) return;
-    localStorage.setItem('neotone_sel_seeded', '1');
+    if (localStorage.getItem(SEL_KEY + '_seeded')) return;
+    localStorage.setItem(SEL_KEY + '_seeded', '1');
     if (getSelItems().length) return;
     saveSelItems([
       Object.assign({ id: 1 }, woodItem(WOODS.find(w => w.name === 'Mahogany'))),
@@ -216,6 +213,7 @@ document.querySelector('nav').innerHTML = NAV;
 document.querySelector('footer').innerHTML = FOOTER;
 document.querySelectorAll('.coda').forEach(el => { el.innerHTML = CODA; });
 document.body.insertAdjacentHTML('beforeend', PANEL);
+document.querySelectorAll('.price-note').forEach(el => { el.textContent = PRICE_NOTE; });
 const SECTION = currentSection();
 document.querySelectorAll('nav .tabs a').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));
 seedSelection();

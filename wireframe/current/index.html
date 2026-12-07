@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="site.css">
   <style>
     .feature { margin-bottom: 28px; }
-    .collection-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; }
     .search { width: 220px; margin-left: auto; }
     .title:empty, .tiles:empty, .state:empty { display: none; }
     .state { margin: 20px 0 0; }
@@ -21,7 +20,7 @@
   <main class="frame">
     <section class="feature" id="feature" hidden></section>
 
-    <div class="collection-head">
+    <div class="head-row">
       <h1 class="title" id="kind-title"></h1>
       <form class="field search" onsubmit="searchCollection(event)">
         <input type="search" name="q" placeholder="Search" />
