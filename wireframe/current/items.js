@@ -1,6 +1,6 @@
 "use strict";
 
-var FEATURE = { title: '[Offer]', href: '#' };
+var ANNOUNCEMENT = { headline: '[Headline]', text: '[Text]', href: '#' };
 
 function kindLabel(id) { return KINDS.find(function (k) { return k[0] === id; })[1]; }
 
@@ -87,6 +87,12 @@ function libraryItems(kind, tag, q) {
     return items.find(function (i) { return i.id === id; });
   }).filter(Boolean);
   return pinned.concat(items.filter(function (i) { return pinned.indexOf(i) < 0; }));
+}
+
+function searchLibrary(e) {
+  e.preventDefault();
+  var v = e.target.q.value.trim();
+  location.href = 'library.html' + (v ? '?q=' + encodeURIComponent(v) : '');
 }
 
 function linkAttrs(i) {

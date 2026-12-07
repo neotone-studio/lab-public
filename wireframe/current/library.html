@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library · Neotone</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .state { margin: 20px 0 0; }
+    .state a { margin-left: 12px; }
+    .pages > * + * { margin-left: 16px; }
+    .state:empty, .pages:empty { display: none; }
+  </style>
+</head>
+<body>
+
+  <nav></nav>
+
+  <main class="frame">
+    <div class="head-row">
+      <h1 class="title" id="title">Library</h1>
+      <form class="field search" onsubmit="searchLibrary(event)">
+        <input type="search" name="q" placeholder="Search" />
+        <button type="submit" aria-label="Search">&rarr;</button>
+      </form>
+    </div>
+    <p class="state caption" id="state"></p>
+
+    <div class="tiles row-3" id="tiles"></div>
+    <p class="more pages" id="pages"></p>
+
+    <section class="next" id="rest" hidden>
+      <h2 class="head">More from Neotone</h2>
+      <div class="tiles row-3" id="rest-tiles"></div>
+      <p class="more"><a class="link" href="library.html">More &rarr;</a></p>
+    </section>
+
+    <section class="coda"></section>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="items.js"></script>
+  <script src="site.js"></script>
+  <script>
+    var PER_PAGE = 12;
+    var params = new URLSearchParams(location.search);
+    var kind = KINDS.some(function (k) { return k[0] === params.get('kind'); }) ? params.get('kind') : null;
+    var tag = params.get('tag') ? params.get('tag').split(':') : null;
+    var q = (params.get('q') || '').trim();
+
+    function byId(id) { return document.getElementById(id); }
+
+    function pageLink(n, text) {
+      var p = new URLSearchParams(location.search);
+      if (n > 1) p.set('page', n); else p.delete('page');
+      var s = p.toString().replace(/&/g, '&amp;');
+      return '<a class="link" href="library.html' + (s ? '?' + s : '') + '">' + text + '</a>';
+    }
+
+    function showPage(tiles) {
+      var count = Math.ceil(tiles.length / PER_PAGE);
+      var page = Math.min(Math.max(parseInt(params.get('page'), 10) || 1, 1), count);
+      var row = [];
+      if (page > 1) row.push(pageLink(page - 1, '&larr; Previous'));
+      for (var n = 1; n <= count; n++) row.push(n === page ? '<span>' + n + '</span>' : pageLink(n, n));
+      if (page < count) row.push(pageLink(page + 1, 'Next &rarr;'));
+      byId('tiles').innerHTML = tiles.slice((page - 1) * PER_PAGE, page * PER_PAGE).join('');
+      byId('pages').innerHTML = count > 1 ? row.join('') : '';
+    }
+
+    document.querySelector('.search input').value = q;
+
+    if (tag || q) {
+      byId('state').textContent = tag ? 'Tagged ' + tag[1] : 'Results for “' + q + '”';
+      byId('state').insertAdjacentHTML('beforeend', '<a class="link" href="library.html">Clear</a>');
+      var found = libraryItems('all', tag, q).map(itemTile).concat(q ? pageTiles(q) : []);
+      if (found.length) showPage(found);
+      else byId('tiles').innerHTML = '<p class="caption">Nothing here yet.</p>';
+    } else if (kind) {
+      document.title = kindLabel(kind) + ' · Neotone';
+      byId('title').textContent = kindLabel(kind);
+      showPage(libraryItems(kind).map(plainTile));
+      byId('rest').hidden = false;
+      byId('rest-tiles').innerHTML = ITEMS.filter(function (i) { return i.kind !== kind; }).slice(0, 6).map(itemTile).join('');
+    } else {
+      showPage(libraryItems('all').map(itemTile));
+    }
+  </script>
+</body>
+</html>

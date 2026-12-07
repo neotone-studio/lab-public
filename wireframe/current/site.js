@@ -41,7 +41,7 @@ const KINDS = [
   ['workshop', 'Workshop']
 ];
 
-const SECTIONS = [['mutant', PRODUCT.short, PRODUCT.href]].concat(KINDS.map(k => [k[0], k[1], 'index.html?kind=' + k[0]]));
+const SECTIONS = [['mutant', PRODUCT.short, PRODUCT.href]].concat(KINDS.map(k => [k[0], k[1], 'library.html?kind=' + k[0]]));
 
 const MARK = '<a class="mark" href="index.html"><img src="../../media/svg_wordmarks/neotone.svg" alt="Neotone"></a>';
 

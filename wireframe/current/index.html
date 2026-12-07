@@ -7,10 +7,8 @@
   <link rel="stylesheet" href="site.css">
   <style>
     .feature { margin-bottom: 28px; }
-    .search { width: 220px; margin-left: auto; }
-    .title:empty, .tiles:empty, .state:empty { display: none; }
-    .state { margin: 20px 0 0; }
-    .state a { margin-left: 12px; }
+    .feature .tile { padding-bottom: 96px; }
+    .feature .title { margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -18,26 +16,17 @@
   <nav></nav>
 
   <main class="frame">
-    <section class="feature" id="feature" hidden></section>
+    <section class="feature" id="feature"></section>
 
-    <div class="head-row">
-      <h1 class="title" id="kind-title"></h1>
-      <form class="field search" onsubmit="searchCollection(event)">
-        <input type="search" name="q" placeholder="Search" />
-        <button type="submit" aria-label="Search">&rarr;</button>
-      </form>
-    </div>
-    <p class="state caption" id="state"></p>
+    <form class="field search" onsubmit="searchLibrary(event)">
+      <input type="search" name="q" placeholder="Search" />
+      <button type="submit" aria-label="Search">&rarr;</button>
+    </form>
 
     <div class="tiles row-2" id="lead"></div>
     <div class="tiles row-3" id="tiles"></div>
 
-    <section class="next" id="rest" hidden>
-      <h2 class="head">More from Neotone</h2>
-      <div class="tiles row-3" id="rest-tiles"></div>
-    </section>
-
-    <p class="more" id="more"><a class="link" href="#" onclick="showMore(); return false;">More &rarr;</a></p>
+    <p class="more"><a class="link" href="library.html">More &rarr;</a></p>
 
     <section class="coda"></section>
   </main>
@@ -47,69 +36,22 @@
   <script src="items.js"></script>
   <script src="site.js"></script>
   <script>
-    var params = new URLSearchParams(location.search);
-    var kind = KINDS.some(function (k) { return k[0] === params.get('kind'); }) ? params.get('kind') : null;
-    var tag = params.get('tag') ? params.get('tag').split(':') : null;
-    var q = (params.get('q') || '').trim();
-    var more = document.getElementById('more');
-    var pager;
-
-    function byId(id) { return document.getElementById(id); }
-
-    function searchCollection(e) {
-      e.preventDefault();
-      var v = e.target.q.value.trim();
-      location.href = 'index.html' + (v ? '?q=' + encodeURIComponent(v) : '');
-    }
-
-    function startPager(el, items, first) {
-      pager = { el: el, items: items, shown: 0 };
-      el.innerHTML = '';
-      showMore(first);
-    }
-
-    function showMore(count) {
-      var next = pager.items.slice(pager.shown, pager.shown + (count || 12));
-      pager.shown += next.length;
-      pager.el.insertAdjacentHTML('beforeend', next.join(''));
-      more.style.display = pager.shown < pager.items.length ? '' : 'none';
-    }
-
     function renderHome() {
       var items = libraryItems('all');
-      var lead = FEATURE ? 1 : 2;
-      var top = FEATURE || { title: PRODUCT.name, href: PRODUCT.href };
-      byId('feature').hidden = false;
-      byId('feature').innerHTML = '<a class="hero" ' + hrefAttrs(top.href) + '><span class="hero-name">' + top.title + '</span></a>';
+      var lead = ANNOUNCEMENT ? 1 : 2;
       var tiles = items.slice(lead).map(itemTile);
       MERCH.filter(function (m) { return m.home; }).forEach(function (m, n) {
         tiles.splice(2 + 2 * n, 0, tileHtml('Shop', m.name, 'href="shop.html#merchandise"'));
       });
-      byId('lead').innerHTML = (FEATURE ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
-      startPager(byId('tiles'), tiles, 6);
+      document.getElementById('feature').innerHTML = ANNOUNCEMENT
+        ? '<a class="tile hero" ' + hrefAttrs(ANNOUNCEMENT.href) + '><span class="hero-name">[Announcement]</span>' +
+          '<div class="tile-text prose"><h2 class="title">' + ANNOUNCEMENT.headline + '</h2><p>' + ANNOUNCEMENT.text + '</p></div></a>'
+        : '<a class="hero" ' + hrefAttrs(PRODUCT.href) + '><span class="hero-name">' + PRODUCT.name + '</span></a>';
+      document.getElementById('lead').innerHTML = (ANNOUNCEMENT ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
+      document.getElementById('tiles').innerHTML = tiles.slice(0, 6).join('');
     }
 
-    document.querySelector('.search input').value = q;
-
-    if (tag || q) {
-      byId('state').textContent = tag ? 'Tagged ' + tag[1] : 'Results for “' + q + '”';
-      byId('state').insertAdjacentHTML('beforeend', '<a class="link" href="index.html">Clear</a>');
-      var found = libraryItems('all', tag, q).map(itemTile).concat(q ? pageTiles(q) : []);
-      if (found.length) {
-        startPager(byId('tiles'), found, 12);
-      } else {
-        byId('tiles').innerHTML = '<p class="caption">Nothing here yet.</p>';
-        more.style.display = 'none';
-      }
-    } else if (kind) {
-      document.title = kindLabel(kind) + ' · Neotone';
-      byId('kind-title').textContent = kindLabel(kind);
-      byId('tiles').innerHTML = libraryItems(kind).map(plainTile).join('');
-      byId('rest').hidden = false;
-      startPager(byId('rest-tiles'), ITEMS.filter(function (i) { return i.kind !== kind; }).map(itemTile), 6);
-    } else {
-      renderHome();
-    }
+    renderHome();
   </script>
 </body>
 </html>
