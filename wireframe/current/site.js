@@ -43,7 +43,38 @@ const KINDS = [
 
 const SECTIONS = [['mutant', PRODUCT.short, PRODUCT.href]].concat(KINDS.map(k => [k[0], k[1], 'library.html?kind=' + k[0]]));
 
-const MARK = '<a class="mark" href="index.html"><img src="../../media/svg_wordmarks/neotone.svg" alt="Neotone"></a>';
+const STAGES = {
+  mvp: {
+    name: 'MVP',
+    home: PRODUCT.href,
+    menu: false,
+    pages: [PRODUCT.href, 'shop.html', 'checkout.html', 'about.html', 'scales-menu.html'],
+    shop: ['instruments', 'accessories'],
+    manual: 'https://manual.digitalhandpan.com'
+  },
+  full: { name: 'Full', home: 'index.html', menu: true }
+};
+const STAGE_KEY = 'neotone_stage';
+const PAGE = location.pathname.split('/').pop() || 'index.html';
+
+function storedStage() {
+  try { return localStorage.getItem(STAGE_KEY); } catch (e) { return null; }
+}
+const STAGE = STAGES[storedStage()] || STAGES.full;
+
+function stageHas(list, id) {
+  return !list || list.indexOf(id) >= 0;
+}
+function inStage(page) {
+  return stageHas(STAGE.pages, page);
+}
+function setStage(id) {
+  try { localStorage.setItem(STAGE_KEY, id); } catch (e) {}
+  location.reload();
+}
+if (!inStage(PAGE)) location.replace(STAGE.home);
+
+const MARK = '<a class="mark" href="' + STAGE.home + '"><img src="../../media/svg_wordmarks/neotone.svg" alt="Neotone"></a>';
 
 function hrefAttrs(href) {
   return 'href="' + href + '"' + (href === '#' ? ' onclick="pieceLink(event)"' : '');
@@ -62,7 +93,7 @@ function sectionLinks() {
 const NAV = `
   <div class="nav-inner">
     ${MARK}
-    <div class="tabs">${sectionLinks()}</div>
+    ${STAGE.menu ? '<div class="tabs">' + sectionLinks() + '</div>' : ''}
     <div class="side">
       <a href="shop.html" data-section="shop">Shop</a>
       <button class="cart-nav" id="cart-nav" onclick="openCartPanel()">Cart<span class="cart-count" id="cart-count"></span></button>
@@ -73,7 +104,8 @@ const FOOTER = `
   <div class="footer-inner">
     <div class="footer-utility">
       <a href="about.html">About</a>
-      <a href="updates.html">Updates</a>
+      ${inStage('updates.html') ? '<a href="updates.html">Updates</a>' : ''}
+      ${STAGE.manual ? '<a href="' + STAGE.manual + '" target="_blank" rel="noopener">Manual &nearr;</a>' : ''}
       <a onclick="utilityLink('Contact')">Contact</a>
       <a onclick="utilityLink('Legal')">Legal</a>
     </div>
@@ -117,6 +149,9 @@ const PANEL = `
       <button class="cta" id="cart-cta" disabled onclick="goToCheckout()">Proceed to checkout</button>
     </div>
   </div>`;
+
+const STAGE_TAB = '<div class="stage-tab">' + Object.keys(STAGES).map(id =>
+  '<button' + (STAGES[id] === STAGE ? ' class="current"' : '') + ' onclick="setStage(\'' + id + '\')">' + STAGES[id].name + '</button>').join('') + '</div>';
 
 function formatPrice(base) {
   return 'EUR ' + base.toLocaleString('en-US');
@@ -232,7 +267,10 @@ function handleSubscribe(e) { e.preventDefault(); alert("Mailing list sign-up.")
 document.querySelector('nav').innerHTML = NAV;
 document.querySelector('footer').innerHTML = FOOTER;
 document.querySelectorAll('.coda').forEach(el => { el.innerHTML = CODA; });
-document.body.insertAdjacentHTML('beforeend', PANEL);
+document.body.insertAdjacentHTML('beforeend', PANEL + STAGE_TAB);
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-needs]').forEach(el => { if (!inStage(el.dataset.needs)) el.remove(); });
+});
 document.querySelectorAll('.price-note').forEach(el => { el.textContent = PRICE_NOTE; });
 const SECTION = currentSection();
 document.querySelectorAll('nav a[data-section]').forEach(a => a.classList.toggle('current', a.dataset.section === SECTION));

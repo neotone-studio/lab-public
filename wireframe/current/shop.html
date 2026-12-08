@@ -69,7 +69,7 @@
         </div>
       </div>`;
     }
-    document.getElementById('shop').innerHTML = GROUPS.filter(g => g[3].length).map(([id, name, row, tiles]) =>
+    document.getElementById('shop').innerHTML = GROUPS.filter(g => g[3].length && stageHas(STAGE.shop, g[0])).map(([id, name, row, tiles]) =>
       `<section class="part" id="${id}"><h2 class="head">${name}</h2><div class="tiles ${row}">${tiles.map(tile).join('')}</div></section>`).join('');
   </script>
 </body>
