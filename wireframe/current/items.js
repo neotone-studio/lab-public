@@ -1,6 +1,6 @@
 "use strict";
 
-var ANNOUNCEMENT = { headline: '[Headline]', text: '[Text]', href: '#' };
+var OFFER = { headline: '[Headline]', text: '[Text]', href: '#' };
 
 function kindLabel(id) { return KINDS.find(function (k) { return k[0] === id; })[1]; }
 
@@ -8,7 +8,7 @@ var ITEMS = [
   { id: 'transformation-alchemy-mystery', kind: 'tonefield', title: 'Transformation, Alchemy, Mystery', href: '#', maker: 'David Forrest',
     desc: 'The handpan has a whole spiritual, mysterious thing going on. There’s the exotic language around its different scales, and there’s the real sense that every instrument sounds totally unique.',
     tags: {} },
-  { id: 'the-workshop', kind: 'workshop', title: 'Making the Neotone', href: '#',
+  { id: 'making-the-neotone', kind: 'workshop', title: 'Making the Neotone', href: '#',
     desc: '[Production process]',
     tags: {} },
   { id: 'artist-plays-scale', kind: 'artists', title: '[Artist] plays [scale]', href: '#', maker: '[Artist]',
@@ -51,6 +51,9 @@ var ITEMS = [
   { id: 'gesture-and-neomidi', kind: 'guides', title: 'Gesture and NeoMIDI', href: '#',
     desc: '[Body sensing and MIDI control surfaces]',
     tags: { ability: ['NeoMIDI'] } },
+  { id: 'tone-and-touch', kind: 'guides', title: 'Tone and touch', href: '#',
+    desc: '[Sound and touch settings]',
+    tags: { ability: ['Tone and touch'] } },
   { id: 'integrating-integral', kind: 'tonefield', title: 'Integrating Integral', href: '#', maker: 'David Forrest',
     desc: 'The first Hang scale was called Integral. PanART’s name for it connotes wholeness, consonance, integration, and I think it also connotes an intention: that the notes of the instrument, and the harmonics inside each note, were meant to fit together as one resonant system.',
     tags: { scale: ['Integral'] } },
@@ -124,7 +127,7 @@ function itemTile(i) {
 }
 
 function introTile(i) {
-  return tileHtml(kindLabel(i.kind), tileTitle(i), linkAttrs(i), i.desc);
+  return tileHtml('', tileTitle(i), linkAttrs(i), i.desc);
 }
 
 function plainTile(i) {

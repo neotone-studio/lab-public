@@ -40,7 +40,7 @@
   <script>
     function wood(w) {
       return { photo: woodPhoto(w, 1, PRODUCT.name + ' in ' + w.name.toLowerCase()), label: PRODUCT.name, name: w.name,
-        line: woodStatus(w).join(', '), stock: w.stock, price: formatPrice(w.price), href: PRODUCT.href, item: woodItem(w) };
+        line: woodStatus(w).join(', '), stock: w.stock, price: formatPrice(w.price), href: PRODUCT.href + '?wood=' + woodSlug(w) + '#choose', item: woodItem(w) };
     }
     function other(a) {
       const priced = typeof a.price === 'number';

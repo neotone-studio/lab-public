@@ -156,6 +156,9 @@ function saveCartItems(items) {
 function woodStatus(w) {
   return w.stock ? ['In stock', 'ships right away'] : ['Built to order', 'about sixty days'];
 }
+function woodSlug(w) {
+  return w.name.toLowerCase().replace(/ /g, '-');
+}
 function woodPhoto(w, n, alt) {
   const img = '<img class="wood-photo" src="../../media/finish/neotone-' + w.img + '-0' + n + '.' + (w.ext || 'png') + '" alt="' + alt + '" />';
   return w.uncropped ? '<div class="uncropped">' + img + '</div>' : img;

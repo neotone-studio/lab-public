@@ -7,8 +7,7 @@
   <link rel="stylesheet" href="site.css">
   <style>
     .feature { margin-bottom: 28px; }
-    .feature .tile { padding-bottom: 96px; }
-    .feature .title { margin-bottom: 8px; }
+    .feature .tile { padding-bottom: 76px; }
   </style>
 </head>
 <body>
@@ -38,16 +37,16 @@
   <script>
     function renderHome() {
       var items = libraryItems('all');
-      var lead = ANNOUNCEMENT ? 1 : 2;
+      var lead = OFFER ? 1 : 2;
       var tiles = items.slice(lead).map(itemTile);
       MERCH.filter(function (m) { return m.home; }).forEach(function (m, n) {
         tiles.splice(2 + 2 * n, 0, tileHtml('Shop', m.name, 'href="shop.html#merchandise"'));
       });
-      document.getElementById('feature').innerHTML = ANNOUNCEMENT
-        ? '<a class="tile hero" ' + hrefAttrs(ANNOUNCEMENT.href) + '><span class="hero-name">[Announcement]</span>' +
-          '<div class="tile-text prose"><h2 class="title">' + ANNOUNCEMENT.headline + '</h2><p>' + ANNOUNCEMENT.text + '</p></div></a>'
+      document.getElementById('feature').innerHTML = OFFER
+        ? '<a class="tile hero" ' + hrefAttrs(OFFER.href) + '><span class="hero-name">[Offer]</span>' +
+          '<div class="tile-text"><span class="head">' + OFFER.headline + '</span><span class="caption">' + OFFER.text + '</span></div></a>'
         : '<a class="hero" ' + hrefAttrs(PRODUCT.href) + '><span class="hero-name">' + PRODUCT.name + '</span></a>';
-      document.getElementById('lead').innerHTML = (ANNOUNCEMENT ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
+      document.getElementById('lead').innerHTML = (OFFER ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
       document.getElementById('tiles').innerHTML = tiles.slice(0, 6).join('');
     }
 
