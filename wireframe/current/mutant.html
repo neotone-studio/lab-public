@@ -18,7 +18,7 @@
     .editorial { max-width: 620px; margin-left: auto; margin-right: auto; }
     .sec > .media { margin-top: 36px; aspect-ratio: 21 / 9; }
     .specs-strip + .editorial { margin-top: 48px; }
-    #selection, #play-one, #places, #artist-directory { scroll-margin-top: 110px; }
+    #choose, #play-one, #places, #artist-directory { scroll-margin-top: 110px; }
 
     .sec > .title { margin-bottom: 20px; text-align: center; }
     .sec h3 { margin-bottom: 10px; text-align: center; }
@@ -237,7 +237,7 @@
       </div>
     </section>
 
-    <section class="sec" id="selection">
+    <section class="sec" id="choose">
       <h2 class="title">Choose your instrument</h2>
       <div class="instruments" id="woods"></div>
 
@@ -389,13 +389,13 @@
           } else {
             const pr = document.createElement('p');
             pr.className = 'acc-price';
-            pr.textContent = selPrice(a.price);
+            pr.textContent = formatPrice(a.price);
             body.appendChild(pr);
 
             const btn = document.createElement('button');
             btn.className = 'opt acc-btn';
-            btn.textContent = 'Add to Selection';
-            btn.addEventListener('click', function() { addToSelection(accessoryItem(a)); });
+            btn.textContent = 'Buy';
+            btn.addEventListener('click', function() { addToCart(accessoryItem(a)); });
             body.appendChild(btn);
           }
 
@@ -413,9 +413,9 @@
           '<div class="instrument-body">' +
             '<p class="instrument-name">' + PRODUCT.name + ' &middot; <span class="wood-name">' + w.name + '</span></p>' +
             '<p class="wood-note">' + w.note + '</p>' +
-            '<p class="instrument-price">' + selPrice(w.price) + ' <span class="price-note">' + PRICE_NOTE + '</span></p>' +
+            '<p class="instrument-price">' + formatPrice(w.price) + ' <span class="price-note">' + PRICE_NOTE + '</span></p>' +
             '<p class="instrument-status' + (w.stock ? ' in-stock' : '') + '">' + woodStatus(w).join(', ') + '</p>' +
-            '<button class="opt" onclick="addToSelection(woodItem(WOODS[' + i + ']))">Add to Selection</button>' +
+            '<button class="opt" onclick="addToCart(woodItem(WOODS[' + i + ']))">Buy</button>' +
           '</div></div>';
       }).join('');
     }

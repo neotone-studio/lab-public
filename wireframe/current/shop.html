@@ -40,11 +40,11 @@
   <script>
     function wood(w) {
       return { photo: woodPhoto(w, 1, PRODUCT.name + ' in ' + w.name.toLowerCase()), label: PRODUCT.name, name: w.name,
-        line: woodStatus(w).join(', '), stock: w.stock, price: selPrice(w.price), href: PRODUCT.href, item: woodItem(w) };
+        line: woodStatus(w).join(', '), stock: w.stock, price: formatPrice(w.price), href: PRODUCT.href, item: woodItem(w) };
     }
     function other(a) {
       const priced = typeof a.price === 'number';
-      return { name: a.name, line: a.desc || '', price: priced ? selPrice(a.price) : a.price, href: a.href, action: a.action,
+      return { name: a.name, line: a.desc || '', price: priced ? formatPrice(a.price) : a.price, href: a.href, action: a.action,
         item: priced ? accessoryItem(a) : { name: a.name, detail: a.desc || '', price: a.price } };
     }
     const GROUPS = [
@@ -65,7 +65,7 @@
         <span class="caption${t.stock ? ' in-stock' : ''}">${t.line}</span>
         <div class="actions">
           ${t.href ? `<a class="opt" ${hrefAttrs(t.href)}>Browse</a>` : ''}
-          <button class="opt" onclick="addToSelection(SHOP[${n}])">${t.action || 'Buy'}</button>
+          <button class="opt" onclick="addToCart(SHOP[${n}])">${t.action || 'Buy'}</button>
         </div>
       </div>`;
     }
