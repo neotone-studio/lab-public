@@ -24,8 +24,8 @@ var ITEMS = [
     desc: '[Walkthrough description]',
     tags: { ability: ['Scales'] },
     next: ['scales-deeper-dive', 'what-is-a-handpan-scale', 'the-kurd-scale-family'] },
-  { id: 'artist-in-conversation', kind: 'artists', title: '[Artist], in conversation', href: '#', maker: '[Artist]',
-    desc: '[Interview]',
+  { id: 'artist-on-tour', kind: 'artists', title: '[Artist] brings the Neotone on tour', href: '#', maker: '[Artist]',
+    desc: '[Two sentences from the conversation. What the Neotone gives a touring player.]',
     tags: { person: ['[Artist]'] } },
   { id: 'the-kurd-scale-family', kind: 'tonefield', title: 'The Kurd scale family', href: '#', maker: '[Author]',
     desc: '[Description]',
@@ -36,6 +36,9 @@ var ITEMS = [
   { id: 'bach-on-a-handpan', kind: 'tonefield', title: 'Bach on a handpan?', href: '#', maker: 'David Forrest',
     desc: 'At the end of an unassuming street in Győrújbarát, a village in the northwest of Hungary, a very unusual instrument fills the living room of an otherwise unassuming house.',
     tags: {} },
+  { id: 'artist-studio', kind: 'artists', title: 'The Neotone at the center of [Artist]’s studio', href: '#', maker: '[Artist]',
+    desc: '[Two sentences from the conversation. How the Neotone runs the studio.]',
+    tags: { person: ['[Artist]'] } },
   { id: 'marci-video', kind: 'guides', title: '[Title]', href: '#', maker: 'Marci, a Neotone builder',
     desc: '[Ambient music with pedals]',
     tags: { ability: ['Effects'], person: ['Marci'] } },
@@ -51,6 +54,9 @@ var ITEMS = [
   { id: 'integrating-integral', kind: 'tonefield', title: 'Integrating Integral', href: '#', maker: 'David Forrest',
     desc: 'The first Hang scale was called Integral. PanART’s name for it connotes wholeness, consonance, integration, and I think it also connotes an intention: that the notes of the instrument, and the harmonics inside each note, were meant to fit together as one resonant system.',
     tags: { scale: ['Integral'] } },
+  { id: 'artist-first-instrument', kind: 'artists', title: 'The Neotone as my first musical instrument', href: '#', maker: '[Artist]',
+    desc: '[Two sentences from the conversation. What it is like to start on a Neotone.]',
+    tags: { person: ['[Artist]'] } },
   { id: 'three-journeys', kind: 'tonefield', title: 'Three journeys of discovery', href: '#', maker: 'David Forrest',
     desc: 'Nobody was shown how to make a handpan. Not the second time it was discovered, and not the third.',
     tags: {} },
@@ -99,12 +105,13 @@ function linkAttrs(i) {
   return hrefAttrs(i.href) + (i.external ? ' target="_blank" rel="noopener"' : '');
 }
 
-function tileHtml(label, title, attrs) {
+function tileHtml(label, title, attrs, text) {
   return '<a class="tile" ' + attrs + '>' +
     '<div class="tile-media"></div>' +
     '<div class="tile-text">' +
       (label ? '<span class="label">' + label + '</span>' : '') +
       '<span class="head">' + title + '</span>' +
+      (text ? '<span class="caption">' + text + ' Read more &rarr;</span>' : '') +
     '</div></a>';
 }
 
@@ -116,6 +123,10 @@ function itemTile(i) {
   return tileHtml(kindLabel(i.kind), tileTitle(i), linkAttrs(i));
 }
 
+function introTile(i) {
+  return tileHtml(kindLabel(i.kind), tileTitle(i), linkAttrs(i), i.desc);
+}
+
 function plainTile(i) {
   return tileHtml('', tileTitle(i), linkAttrs(i));
 }
@@ -124,9 +135,9 @@ function productTile() {
   return tileHtml('Instrument', PRODUCT.name, hrefAttrs(PRODUCT.href));
 }
 
-function tilesFor(ids) {
+function tilesFor(ids, tile) {
   return ids.map(function (id) {
-    return itemTile(ITEMS.find(function (i) { return i.id === id; }));
+    return (tile || itemTile)(ITEMS.find(function (i) { return i.id === id; }));
   }).join('');
 }
 

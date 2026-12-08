@@ -146,6 +146,7 @@
         <p>The Neotone Mutant is an electronic instrument inspired by the acoustic handpan. Each is handmade of premium hardwood in our Budapest workshop.</p>
         <p>Its responsiveness to touch feels surprisingly close to an acoustic instrument. Each scale is sampled from world class instruments, and a note&rsquo;s tone and harmonics shift with where and how you strike it. Pristine audio and hundreds of scales, including your own, make it perfect for the stage. Its MIDI mapping lets it control any synth or software, and electronic musicians increasingly make it the center of their studio. It sounds good from the first touch, so beginners can make music on it from day one.</p>
       </div>
+      <div class="tiles row-3 tall" id="artist-tiles"></div>
     </section>
 
     <section class="sec">
@@ -321,9 +322,10 @@
   <script>
     document.title = PRODUCT.name + ' · Neotone';
     document.getElementById('product-name').textContent = PRODUCT.name;
-    var SHOWN = ['the-workshop', 'about', 'scales-menu', 'midi-and-control', 'gesture-and-neomidi'];
-    document.getElementById('workshop-tiles').innerHTML = tilesFor(SHOWN.slice(0, 2));
-    document.getElementById('neos-tiles').innerHTML = tilesFor(SHOWN.slice(2));
+    var SHOWN = ['artist-on-tour', 'artist-studio', 'artist-first-instrument', 'the-workshop', 'about', 'scales-menu', 'midi-and-control', 'gesture-and-neomidi'];
+    document.getElementById('artist-tiles').innerHTML = tilesFor(SHOWN.slice(0, 3), introTile);
+    document.getElementById('workshop-tiles').innerHTML = tilesFor(SHOWN.slice(3, 5));
+    document.getElementById('neos-tiles').innerHTML = tilesFor(SHOWN.slice(5));
     document.getElementById('more-tiles').innerHTML = ITEMS.filter(function(i) { return SHOWN.indexOf(i.id) < 0; }).slice(0, 6).map(itemTile).join('');
 
     var SCALES = [
