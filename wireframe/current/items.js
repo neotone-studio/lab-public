@@ -1,8 +1,16 @@
 "use strict";
 
-var OFFER = { headline: '[Headline]', text: '[Text]', href: '#' };
+var FEATURE = { headline: '[Headline]', text: '[Text]', href: '#' };
 
 function kindLabel(id) { return KINDS.find(function (k) { return k[0] === id; })[1]; }
+
+var SCALES = ['A Mystic Phrygian Mutant 19', 'C Aegean', 'C# Pygmy', 'D Bayati 15 (12:11 just)', 'D Kurd'];
+
+function scalePiece(n) {
+  return { id: 'scale-played-by-artist-' + (n + 1), kind: 'artists', title: SCALES[n] + ' played by [Artist]', href: '#', maker: '[Artist]',
+    desc: '[Performance]',
+    tags: { scale: [SCALES[n]], person: ['[Artist]'] } };
+}
 
 var ITEMS = [
   { id: 'transformation-alchemy-mystery', kind: 'tonefield', title: 'Transformation, Alchemy, Mystery', href: '#', maker: 'David Forrest',
@@ -11,9 +19,7 @@ var ITEMS = [
   { id: 'making-the-neotone', kind: 'workshop', title: 'Making the Neotone', href: '#',
     desc: '[Production process]',
     tags: {} },
-  { id: 'artist-plays-scale', kind: 'artists', title: '[Artist] plays [scale]', href: '#', maker: '[Artist]',
-    desc: '[Performance]',
-    tags: { scale: ['[Scale]'], person: ['[Artist]'] } },
+  scalePiece(0),
   { id: 'neotone-foundations', kind: 'guides', title: 'Neotone Foundations course', byline: true, href: 'neotone-foundations.html', maker: 'Dan Mulqueen',
     desc: '[Course description]',
     tags: { technique: ['[Technique]'], person: ['Dan Mulqueen'] } },
@@ -33,6 +39,7 @@ var ITEMS = [
   { id: 'neotone-manual', kind: 'guides', title: 'Neotone Manual', pageTitle: 'Neotone Manual: One and Mutant', href: 'neotone-manual.html',
     desc: 'Every control in detail.',
     tags: { ability: ['neOS'] } },
+  scalePiece(1),
   { id: 'bach-on-a-handpan', kind: 'tonefield', title: 'Bach on a handpan?', href: '#', maker: 'David Forrest',
     desc: 'At the end of an unassuming street in Győrújbarát, a village in the northwest of Hungary, a very unusual instrument fills the living room of an otherwise unassuming house.',
     tags: {} },
@@ -45,6 +52,7 @@ var ITEMS = [
   { id: 'midi-and-control', kind: 'guides', title: 'MIDI and control', href: '#',
     desc: '[MIDI and pedal input]',
     tags: { ability: ['MIDI'] } },
+  scalePiece(2),
   { id: 'accidentally-microtonal', kind: 'tonefield', title: 'Accidentally microtonal', href: '#', maker: 'David Forrest',
     desc: 'The harmonics hammered into a handpan’s tonefield are perfect ratios: 2:1 for the octave, 3:2 for the fifth above it. But they aren’t naturally occurring harmonics, so they aren’t perfect.',
     tags: { ability: ['Tuning'] } },
@@ -63,12 +71,14 @@ var ITEMS = [
   { id: 'three-journeys', kind: 'tonefield', title: 'Three journeys of discovery', href: '#', maker: 'David Forrest',
     desc: 'Nobody was shown how to make a handpan. Not the second time it was discovered, and not the third.',
     tags: {} },
+  scalePiece(3),
   { id: 'scales-deeper-dive', kind: 'guides', title: 'Scales deeper dive', href: '#',
     desc: '[Second scales walkthrough]',
     tags: { ability: ['Scales'] } },
   { id: 'e-sabye-18', kind: 'tonefield', title: 'E Sabye 18', href: '#', maker: '[Curator]',
     desc: '[Scale family history]',
     tags: { scale: ['E Sabye 18'] } },
+  scalePiece(4),
   { id: 'from-the-editor', kind: 'tonefield', title: 'From the editor', href: '#', maker: '[Editor]',
     desc: '[What Tonefield is]',
     tags: {} },

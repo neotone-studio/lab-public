@@ -270,6 +270,10 @@ document.querySelectorAll('.coda').forEach(el => { el.innerHTML = CODA; });
 document.body.insertAdjacentHTML('beforeend', PANEL + STAGE_TAB);
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-needs]').forEach(el => { if (!inStage(el.dataset.needs)) el.remove(); });
+  document.querySelectorAll('main p a[href]').forEach(a => {
+    const page = a.getAttribute('href').split(/[?#]/)[0];
+    if (/^[\w-]+\.html$/.test(page) && !inStage(page)) a.replaceWith(a.textContent);
+  });
 });
 document.querySelectorAll('.price-note').forEach(el => { el.textContent = PRICE_NOTE; });
 const SECTION = currentSection();

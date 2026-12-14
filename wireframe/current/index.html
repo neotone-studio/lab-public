@@ -37,16 +37,16 @@
   <script>
     function renderHome() {
       var items = libraryItems('all');
-      var lead = OFFER ? 1 : 2;
+      var lead = FEATURE ? 1 : 2;
       var tiles = items.slice(lead).map(itemTile);
       MERCH.filter(function (m) { return m.home; }).forEach(function (m, n) {
         tiles.splice(2 + 2 * n, 0, tileHtml('Shop', m.name, 'href="shop.html#merchandise"'));
       });
-      document.getElementById('feature').innerHTML = OFFER
-        ? '<a class="tile hero" ' + hrefAttrs(OFFER.href) + '><span class="hero-name">[Offer]</span>' +
-          '<div class="tile-text"><span class="head">' + OFFER.headline + '</span><span class="caption">' + OFFER.text + '</span></div></a>'
+      document.getElementById('feature').innerHTML = FEATURE
+        ? '<a class="tile hero" ' + hrefAttrs(FEATURE.href) + '><span class="hero-name">[Feature]</span>' +
+          '<div class="tile-text"><span class="head">' + FEATURE.headline + '</span><span class="caption">' + FEATURE.text + '</span></div></a>'
         : '<a class="hero" ' + hrefAttrs(PRODUCT.href) + '><span class="hero-name">' + PRODUCT.name + '</span></a>';
-      document.getElementById('lead').innerHTML = (OFFER ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
+      document.getElementById('lead').innerHTML = (FEATURE ? productTile() : '') + items.slice(0, lead).map(itemTile).join('');
       document.getElementById('tiles').innerHTML = tiles.slice(0, 6).join('');
     }
 

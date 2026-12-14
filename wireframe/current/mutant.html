@@ -20,7 +20,8 @@
 
     .editorial { max-width: 620px; margin-left: auto; margin-right: auto; }
     .sec > .media { margin-top: 36px; aspect-ratio: 21 / 9; }
-    .specs-strip + .editorial, .steps-strip + .editorial { margin-top: 48px; }
+    .specs-strip + .editorial, .steps-strip + .editorial, .scales + .editorial { margin-top: 48px; }
+    .scales + .editorial { margin-bottom: 32px; }
     #choose, #play-one, #places, #artist-directory { scroll-margin-top: 110px; }
 
     .sec > .title { margin-bottom: 20px; text-align: center; }
@@ -160,7 +161,7 @@
 
     <section class="sec">
       <h2 class="title">Craftsmanship</h2>
-      <div class="media"><span class="caption">Video: building a Neotone</span></div>
+      <div class="media"><span class="caption">Video: Making the Neotone</span></div>
       <div class="specs-strip">
         <div class="spec-cell">
           <span class="label">Material</span>
@@ -194,7 +195,7 @@
     <section class="sec neos">
       <h2 class="title">neOS</h2>
       <div class="editorial prose">
-        <p>neOS is the software interface included with every Neotone Mutant. This is where you set the instrument&rsquo;s sound and touch, build scales and share them, and connect over MIDI. It updates over your wireless network, and continues to receive new features after it leaves the workshop.</p>
+        <p>neOS is the software interface included with every Neotone Mutant. This is where you build scales and share them, connect over MIDI, and set the instrument&rsquo;s sound and touch. It updates over your wireless network, and continues to receive new features after it leaves the workshop.</p>
       </div>
       <div class="tiles row-3" id="neos-tiles"></div>
       <div class="scales">
@@ -204,6 +205,12 @@
           <p class="caption">And over 600 more in neOS.</p>
         </div>
         <div class="media" id="scale-video"><span class="caption"></span></div>
+      </div>
+      <div class="editorial">
+        <div class="prose">
+          <p>Building neOS meant creating the largest database of handpan scales. To organize them, Neotone had to ask different questions about the qualities of a scale. The combination of harmonics, crosstalk, and layout makes a handpan scale something different from what the word usually means.</p>
+        </div>
+        <p class="more"><a class="link" href="#" onclick="pieceLink(event)">Read more &rarr;</a></p>
       </div>
     </section>
 
@@ -292,14 +299,13 @@
     document.title = PRODUCT.name + ' · Neotone';
     document.getElementById('product-name').textContent = PRODUCT.name;
     document.getElementById('from-price').textContent = 'From ' + formatPrice(Math.min.apply(null, WOODS.map(function(w) { return w.price; })));
-    var SHOWN = ['artist-on-tour', 'artist-studio', 'artist-first-instrument', 'scales-menu', 'midi-and-control', 'tone-and-touch', 'making-the-neotone'];
+    var SHOWN = ['artist-on-tour', 'artist-studio', 'artist-first-instrument', 'scales-menu', 'midi-and-control', 'tone-and-touch', 'making-the-neotone', 'what-is-a-handpan-scale'];
     document.getElementById('artist-tiles').innerHTML = tilesFor(SHOWN.slice(0, 3), introTile);
     document.getElementById('neos-tiles').innerHTML = tilesFor(SHOWN.slice(3, 6));
     document.getElementById('more-tiles').innerHTML = ITEMS.filter(function(i) { return SHOWN.indexOf(i.id) < 0; }).slice(0, 3).map(itemTile).join('');
 
-    var SCALES = ['A Mystic Phrygian Mutant 19', 'C Aegean', 'C# Pygmy', 'D Bayati 15 (12:11 just)', 'D Kurd'];
     function showScale(n) {
-      document.querySelector('#scale-video .caption').textContent = 'Video: [Artist] plays ' + SCALES[n];
+      document.querySelector('#scale-video .caption').textContent = 'Video: ' + SCALES[n] + ' played by [Artist]';
       document.querySelectorAll('#scale-list .entry').forEach(function(a, i) { a.classList.toggle('current', i === n); });
     }
     document.getElementById('scale-list').innerHTML = SCALES.map(function(sc, i) {

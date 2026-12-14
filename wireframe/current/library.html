@@ -46,7 +46,7 @@
     var PER_PAGE = 12;
     var params = new URLSearchParams(location.search);
     var kind = KINDS.some(function (k) { return k[0] === params.get('kind'); }) ? params.get('kind') : null;
-    var tag = params.get('tag') ? params.get('tag').split(':') : null;
+    var tag = params.get('tag') ? params.get('tag').split(/:(.*)/).slice(0, 2) : null;
     var q = (params.get('q') || '').trim();
 
     function byId(id) { return document.getElementById(id); }
